@@ -1,7 +1,7 @@
 using HarmonyLib;
 using InnerNet;
+using BepInEx;
 using JetBrains.Annotations;
-using UnityEngine.UI;
 
 namespace AddChatCommandMod;
 
@@ -26,9 +26,9 @@ class AddChatPatch
 [HarmonyPatch(typeof(ChatController),nameof(ChatController.SendChat))]
 class SendChatPatch
 {
+    public static string? lastchatText;
     public static bool Prefix(ChatController __instance)
     {
-        
         if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return true;
         
@@ -41,6 +41,7 @@ class SendChatPatch
         string kari = ModTranslations.GetString("COMMAND.NAME.MESSAGE");
         Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"{kari}:ほんやく");
 
+        string lastchatText = chatText;
         return SendChatCommandManager.SendChat(chatText, __instance);
     }
 }
@@ -55,6 +56,12 @@ static class TogglePatch
     
     static void Postfix(ChatController __instance)
     {
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return;
+        
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+
         if (_selectedPlayerName != null)
         {
             if(string.IsNullOrWhiteSpace(__instance.freeChatField.textArea.text) || __instance.freeChatField.textArea.text.EndsWith(" "))
@@ -79,5 +86,27 @@ static class TogglePatch
         {
             Logger.AddChatCommandModLog(Logger.Log.LogError,"_selectedPlayerName　が null です。}");
         }
+    }
+}
+
+
+[HarmonyPatch(typeof(ChatController),nameof(ChatController.CheckKeyboardButton))]
+class CheckKeyboardButtonPatch
+{
+    static void Prefix(ChatController __instance)
+    {
+        
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return;
+        
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+
+        if (UnityInput.Current.GetKey(UnityEngine.KeyCode.R) && (UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.RightControl)))
+        {
+            if (SendChatPatch.lastchatText != null)
+            VanillaRpc.SendNormalChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);
+        }
+
     }
 }
