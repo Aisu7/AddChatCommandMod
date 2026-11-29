@@ -107,13 +107,12 @@ class UpdatePatch
         {
             if (!string.IsNullOrEmpty(SendChatPatch.lastchatText))
             {
-                /*if (__instance.timeSinceLastMessage <= 5.0f)
-                {
-                    string warningText = TranslationController.Instance.GetString(StringNames.ChatRateLimit);
-                    __instance.AddChatWarning(warningText);
-                }
-                VanillaRpc.SendNormalChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);*/
-                __instance.SendChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);
+                if(__instance.timeSinceLastMessage <= 3.0f)
+                    return;
+                if (GetKey)
+                __instance.freeChatField.textArea.SetText(SendChatPatch.lastchatText);
+                __instance.SendFreeChat();
+                __instance.freeChatField.textArea.Clear();
             }
         }
     }
