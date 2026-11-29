@@ -1,8 +1,6 @@
 ﻿using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
-using System.IO;
-using System.Collections.Generic;
 
 namespace AddChatCommandMod;
 

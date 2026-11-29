@@ -27,7 +27,7 @@ class AddChatPatch
 class SendChatPatch
 {
     public static string? lastchatText;
-    public static bool Prefix(ChatController __instance)
+    static bool Prefix(ChatController __instance)
     {
         if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return true;
@@ -41,7 +41,7 @@ class SendChatPatch
         string kari = ModTranslations.GetString("COMMAND.NAME.MESSAGE");
         Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"{kari}:ほんやく");
 
-        string lastchatText = chatText;
+        lastchatText = chatText;
         return SendChatCommandManager.SendChat(chatText, __instance);
     }
 }
@@ -72,6 +72,7 @@ static class TogglePatch
             }
         }
 
+
         _selectedPlayerName = null;
     }
 
@@ -90,23 +91,24 @@ static class TogglePatch
 }
 
 
-[HarmonyPatch(typeof(ChatController),nameof(ChatController.CheckKeyboardButton))]
+[HarmonyPatch(typeof(ChatController),nameof(ChatController.Update))]
 class CheckKeyboardButtonPatch
 {
-    static void Prefix(ChatController __instance)
+    static void Postfix(ChatController __instance)
     {
-        
         if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return;
-        
         if (!AmongUsClient.Instance.AmHost)
             return;
-
-        if (UnityInput.Current.GetKey(UnityEngine.KeyCode.R) && (UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.RightControl)))
+        if (__instance.IsClosedOrClosing)
+            return;
+        if ((UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl)) && UnityInput.Current.GetKeyDown(UnityEngine.KeyCode.R))
         {
-            if (SendChatPatch.lastchatText != null)
-            VanillaRpc.SendNormalChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);
-        }
+            if (!string.IsNullOrEmpty(SendChatPatch.lastchatText))
+            {
+                VanillaRpc.SendNormalChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);
+            }
 
+        }
     }
 }

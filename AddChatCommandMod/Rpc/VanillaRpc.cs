@@ -12,10 +12,9 @@ static class VanillaRpc
 {
     public static void SendLocalChat(string message)
     {
-        var player = SelectChatSender();
         MessageWriter writer = 
             AmongUsClient.Instance.StartRpcImmediately(
-            player.NetId,
+            PlayerControl.LocalPlayer.NetId,
             (byte)RpcCalls.SendChat,
             SendOption.Reliable,
             AmongUsClient.Instance.ClientId);
@@ -43,7 +42,10 @@ static class VanillaRpc
             AmongUsClient.Instance.StartRpcImmediately(
             sourcePlayer.NetId,
             (byte)RpcCalls.SendChat,
-            SendOption.Reliable);
+            SendOption.Reliable,
+            -1);
+
+            SendLocalChat(message);
 
         writer.Write(message);
         AmongUsClient.Instance.FinishRpcImmediately(writer);
@@ -56,9 +58,9 @@ static class VanillaRpc
             AmongUsClient.Instance.StartRpcImmediately(
             player.NetId,
             (byte)RpcCalls.SendChat,
-            SendOption.Reliable);
-
-        writer.Write(message);
+            SendOption.Reliable,
+            -1);
+        
         AmongUsClient.Instance.FinishRpcImmediately(writer);
     }
 
