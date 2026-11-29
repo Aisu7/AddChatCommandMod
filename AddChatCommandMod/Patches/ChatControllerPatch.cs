@@ -2,6 +2,8 @@ using HarmonyLib;
 using InnerNet;
 using BepInEx;
 using JetBrains.Annotations;
+using Microsoft.VisualBasic;
+using TMPro;
 
 namespace AddChatCommandMod;
 
@@ -90,7 +92,6 @@ static class TogglePatch
     }
 }
 
-
 [HarmonyPatch(typeof(ChatController),nameof(ChatController.Update))]
 class UpdatePatch
 {
@@ -106,9 +107,14 @@ class UpdatePatch
         {
             if (!string.IsNullOrEmpty(SendChatPatch.lastchatText))
             {
-                VanillaRpc.SendNormalChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);
+                /*if (__instance.timeSinceLastMessage <= 5.0f)
+                {
+                    string warningText = TranslationController.Instance.GetString(StringNames.ChatRateLimit);
+                    __instance.AddChatWarning(warningText);
+                }
+                VanillaRpc.SendNormalChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);*/
+                __instance.SendChat(PlayerControl.LocalPlayer,SendChatPatch.lastchatText);
             }
-
         }
     }
 }

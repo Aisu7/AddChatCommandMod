@@ -1,9 +1,3 @@
-using InnerNet;
-using AmongUs;
-using AmongUs.Data.Player;
-using RewiredConsts;
-using System.Linq;
-using AmongUs.InnerNet.GameDataMessages;
 using Hazel;
 
 namespace AddChatCommandMod;
@@ -62,6 +56,7 @@ static class VanillaRpc
             -1);
         
         AmongUsClient.Instance.FinishRpcImmediately(writer);
+        ChatController chatController = new();
     }
 
 
