@@ -92,7 +92,7 @@ static class TogglePatch
 
 
 [HarmonyPatch(typeof(ChatController),nameof(ChatController.Update))]
-class CheckKeyboardButtonPatch
+class UpdatePatch
 {
     static void Postfix(ChatController __instance)
     {
