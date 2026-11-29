@@ -103,13 +103,10 @@ class UpdatePatch
             return;
         if (__instance.IsClosedOrClosing)
             return;
-        if ((UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl)) && UnityInput.Current.GetKeyDown(UnityEngine.KeyCode.R))
+        if ((UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl)) && UnityInput.Current.GetKey(UnityEngine.KeyCode.R))
         {
             if (!string.IsNullOrEmpty(SendChatPatch.lastchatText))
             {
-                if(__instance.timeSinceLastMessage <= 3.0f)
-                    return;
-                if (GetKey)
                 __instance.freeChatField.textArea.SetText(SendChatPatch.lastchatText);
                 __instance.SendFreeChat();
                 __instance.freeChatField.textArea.Clear();
