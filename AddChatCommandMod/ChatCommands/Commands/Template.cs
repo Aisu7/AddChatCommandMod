@@ -10,8 +10,8 @@ static class TemplateStore
 
 class TemplateSend : IAddChatCommand
 {
-    string IChatCommand.Category => "Message";
-    string IChatCommand.CommandKey => "!message";
+    string IChatCommand.Category => "Template";
+    string IChatCommand.CommandKey => "!template";
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#送信";
 
@@ -46,8 +46,8 @@ class TemplateSend : IAddChatCommand
 
 class TemplateSet : ISendChatCommand
 {
-    string IChatCommand.Category => "Message";
-    string IChatCommand.CommandKey => "!message set";
+    string IChatCommand.Category => "Template";
+    string IChatCommand.CommandKey => "!template set";
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#設定";
 
@@ -80,8 +80,8 @@ class TemplateSet : ISendChatCommand
 
 class TemplateSwitchOn : ISendChatCommand
 {
-    string IChatCommand.Category => "Message";
-    string IChatCommand.CommandKey => "!message on";
+    string IChatCommand.Category => "Template";
+    string IChatCommand.CommandKey => "!template on";
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
@@ -96,8 +96,8 @@ class TemplateSwitchOn : ISendChatCommand
 
 class TemplateSwitchOff : ISendChatCommand
 {
-    string IChatCommand.Category => "Message";
-    string IChatCommand.CommandKey => "!message off";
+    string IChatCommand.Category => "Template";
+    string IChatCommand.CommandKey => "!template off";
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
