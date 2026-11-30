@@ -18,7 +18,7 @@ class TeleportSend : ISendChatCommand
     {
         Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
 
-        if (!KillStore.IsEnabled)
+        if (!TeleportStore.IsEnabled)
         {
             Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
             VanillaRpc.SendLocalChat("そのコマンドは無効化されています");
