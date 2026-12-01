@@ -1,4 +1,6 @@
 using Hazel;
+using InnerNet;
+using UnityEngine;
 
 namespace AddChatCommandMod;
 
@@ -38,8 +40,6 @@ static class VanillaRpc
             (byte)RpcCalls.SendChat,
             SendOption.Reliable,
             -1);
-
-            SendLocalChat(message);
 
         writer.Write(message);
         AmongUsClient.Instance.FinishRpcImmediately(writer);
@@ -93,5 +93,22 @@ static class VanillaRpc
         {
             player.RpcMurderPlayer(targetPlayer,true);  
         }
+    }
+
+    public static void TeleportPlayer(PlayerControl fromPlayer, PlayerControl toPlayer)
+    {
+        
+        Hazel.MessageWriter writer =
+            AmongUsClient.Instance.StartRpcImmediately(
+            fromPlayer.NetId,
+            (byte)RpcCalls.SnapTo,
+            SendOption.Reliable,
+            toPlayer.OwnerId);
+
+            Vector2 vector2 = toPlayer.transform.position;
+
+
+            writer.Write();
+            AmongUsClient.Instance.FinishRpcImmediately(writer);
     }
 }
