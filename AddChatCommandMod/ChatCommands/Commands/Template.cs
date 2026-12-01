@@ -1,7 +1,5 @@
 namespace AddChatCommandMod;
 
-namespace AddChatCommandMod;
-
 static class TemplateStore
 {
     public static bool IsEnabled = true;

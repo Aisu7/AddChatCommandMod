@@ -26,12 +26,6 @@ class TeleportSend : ISendChatCommand
             return false;
         }
 
-        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
-        {
-             VanillaRpc.SendLocalChat("このコマンドは試合中のみ使用可能です。");
-            __instance.freeChatField.Clear();
-            return false;
-        }
         
         for (int i = 0; i < PlayerControl.AllPlayerControls.Count; i++)
         {
@@ -58,7 +52,7 @@ class TeleportSend : ISendChatCommand
 }
 
 
-class KillSwitchOn : ISendChatCommand
+class TeleportSwitchOn : ISendChatCommand
 {
     string IChatCommand.Category => "Teleport";
     string IChatCommand.CommandKey => "!teleport on";
@@ -67,14 +61,14 @@ class KillSwitchOn : ISendChatCommand
 
     bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
     {
-        KillStore.IsEnabled = true;
+        TeleportStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("キルコマンドを有効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
 }
 
-class KillSwitchOff : ISendChatCommand
+class TeleportSwitchOff : ISendChatCommand
 {
     string IChatCommand.Category => "Teleport";
     string IChatCommand.CommandKey => "!teleport off";
@@ -83,7 +77,7 @@ class KillSwitchOff : ISendChatCommand
 
     bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
     {
-        KillStore.IsEnabled = false;
+        TeleportStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("キルコマンドを無効化しました。");
         __instance.freeChatField.Clear();
         return false;
