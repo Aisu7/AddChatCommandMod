@@ -18,7 +18,7 @@ AmongUsに、多数の利便機能を追加するHost-Modです。
 Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
 
 > [!TIP]
-> 当Modは、他Mod様と併用しての使用を推奨・想定しております。他Mod様との使用の際m、不具合が生じた場合、[Issue](https://github.com/Aisu7/AddChatCommandMod/issues/new)を投稿してください。気が向けば対応いたします。
+> 当Modは、他Mod様と併用しての使用を推奨・想定しております。ご他MOD様併用中の表示の不具合は、[Issue](https://github.com/Aisu7/AddChatCommandMod/issues/new)を投稿してください。気が向けば対応いたします。
 
 ## 対応言語
 
