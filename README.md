@@ -7,7 +7,7 @@
 
 [> For English README Here](https://github.com/Aisu7/AddChatCommandMod/blob/22d3903415cd60e09d4465f8e1a29808904d5ee4/.github/README/English/README_en.md)
 <br/><br/><br/>
-AmongUsに、多数の利便機能を追加するHost-Modです。
+AmongUsに、多数の利便機能を追加するホストモッドです。
 <br/><br/>
 <b>最新版</b>は[こちら！](https://github.com/Aisu7/AddChatCommandMod/releases/latest)
 
