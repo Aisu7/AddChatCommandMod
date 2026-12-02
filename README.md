@@ -32,8 +32,8 @@ Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
 詳しくは[こちら！](https://github.com/Aisu7/AddChatCommandMod/blob/developed/.github/CONTRIBUTING/Japanese/CONTRIBUTING.md)
 
 ## 参考
-- <b>[Town Of Host](https://github.com/tukasa0001/TownOfHost)様</b>
+- <b>[Town Of Host](https://github.com/tukasa0001/TownOfHost) 様</b>
   * Modスタンプの表示
   * 各チャットコマンド<p style="text-align:right;">を参考にさせていただきました。</p>
- - saw
+ - <b>[Super New Roles](https://github.com/SuperNewRoles/SuperNewRoles) 様
    * sa
