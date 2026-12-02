@@ -9,13 +9,17 @@
 <br/><br/><br/>
 AmongUsに、多数の利便機能を追加するHost-Modです。
 <br/><br/>
-最新版は[こちら！](https://github.com/Aisu7/AddChatCommandMod/releases/latest)
+<b>最新版</b>は[こちら！](https://github.com/Aisu7/AddChatCommandMod/releases/latest)
 
 > [!WARNING]
 > This mod is not affiliated with Among Us or Innersloth LLC, and the content contained therein is not endorsed or otherwise sponsored by Innersloth LLC. Portions of the materials contained herein are property of Innersloth LLC. © Innersloth LLC.<br>
 > (和訳) このMODはAmong UsまたはInnersloth LLCとは一切関係がなく、その内容はInnersloth LLCによって承認または後援されているものではありません。ここに掲載されている素材の一部はInnersloth LLCの所有物です。© Innersloth LLC.
 
 Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
+
+> [!TIP]
+> 当Modは、他Mod様と併用しての使用を推奨・想定しております。他Mod様と表示の不具合が生じた際、Issueを報告してください
+
 ## 対応言語
 
 > [!TIP]
@@ -31,3 +35,8 @@ Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
 詳しくは[こちら！](https://github.com/Aisu7/AddChatCommandMod/blob/developed/.github/CONTRIBUTING/Japanese/CONTRIBUTING.md)
 
 ## 参考
+- <b>[Town Of Host](https://github.com/tukasa0001/TownOfHost)様</b>
+  * Modスタンプの表示
+  * 各チャットコマンド<p style="text-align:right;">を参考にさせていただきました。</p>
+ - saw
+   * sa
