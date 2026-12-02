@@ -14,7 +14,7 @@ class KillSend : ISendChatCommand
     string IChatCommand.Description => "〇使い方\n!k {player名}  ・・・指定したプレイヤーをキルします。";
     string IChatCommand.DisplayName => "#キル";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] argumentText, ChatController __instance)
     {
         Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
 

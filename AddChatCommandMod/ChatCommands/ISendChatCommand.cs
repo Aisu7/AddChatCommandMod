@@ -2,5 +2,5 @@ namespace AddChatCommandMod;
 
 interface ISendChatCommand : IChatCommand
 {
-    bool ExecuteSendChat(string text, ChatController __instance);
+    bool ExecuteSendChat(string[] texttoken, ChatController __instance);
 }

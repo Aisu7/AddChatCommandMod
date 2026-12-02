@@ -81,7 +81,11 @@ static class SendChatCommandManager
 
             if (Commands.TryGetValue(commandKey, out ISendChatCommand? command))
             {
-                string argumentText = (commandKey.Length == chatMessage.Length)? chatMessage : chatMessage.Substring(commandKey.Length + 1);
+                string[] arguments;
+                foreach (arguments.Count in tokens.Count -= tokenCount)
+                {
+                    
+                }
                 Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{argumentText}\" としてコマンド処理されました。");
                 return command.ExecuteSendChat(argumentText,__instance);
             }

@@ -55,6 +55,7 @@ static class VanillaRpc
             SendOption.Reliable,
             -1);
         
+        writer.Write(message);
         AmongUsClient.Instance.FinishRpcImmediately(writer);
         ChatController chatController = new();
     }
@@ -98,17 +99,17 @@ static class VanillaRpc
     public static void TeleportPlayer(PlayerControl fromPlayer, PlayerControl toPlayer)
     {
         
-        Hazel.MessageWriter writer =
+        MessageWriter writer =
             AmongUsClient.Instance.StartRpcImmediately(
             fromPlayer.NetId,
             (byte)RpcCalls.SnapTo,
             SendOption.Reliable,
             toPlayer.OwnerId);
-
             Vector2 vector2 = toPlayer.transform.position;
 
+            NetHelpers.WriteVector2(vector2,writer);
+            writer.Write((ushort)(fromPlayer.NetTransform.lastSequenceId + 2));
 
-            writer.Write();
             AmongUsClient.Instance.FinishRpcImmediately(writer);
     }
 }
