@@ -17,8 +17,21 @@ AmongUsに、多数の利便機能を追加するホストモッドです。
 
 Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
 
+
+## 機能
+
 > [!TIP]
 > 当Modは、他Mod様と併用しての使用を推奨・想定しております。ご他MOD様併用中の表示の不具合は、[Issue](https://github.com/Aisu7/AddChatCommandMod/issues/new)を投稿してください。気が向けば対応いたします。
+
+
+以下の三種類の機能を搭載しております。
+- チャットコマンド機能
+  *
+- 利便アクティビティ機能
+  *
+- d
+  * a
+
 
 ## 対応言語
 
