@@ -6,9 +6,9 @@
 > このModは現在開発段階にあります。
 
 [> For English README Here](https://github.com/Aisu7/AddChatCommandMod/blob/22d3903415cd60e09d4465f8e1a29808904d5ee4/.github/README/English/README_en.md)
+<br/><br/>
 <br/>
-<br/>
-<br/>
+
 AmongUsに、多数の利便機能を追加するホストモッドです。
 <br/>
 <br/>
@@ -34,21 +34,22 @@ Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
 - d
   * a
 
-<br/>
-<br/>
+<br/><br/>
+
 ## 対応言語
 <br/>
+
 　現在の対応言語はこちらです
    - 日本語
      * 完全対応済み
    - 英語(English)
      * 一部対応済み
-<br/>
-<br/>
+<br/><br/>
+
 ## 貢献方法
 詳しくは[こちら！](https://github.com/Aisu7/AddChatCommandMod/blob/developed/.github/CONTRIBUTING/Japanese/CONTRIBUTING.md)
-<br/>
-<br/>
+<br/><br/>
+
 ## 参考
 - <b>[Town Of Host](https://github.com/tukasa0001/TownOfHost) 様</b>
   * Modスタンプの表示
@@ -56,3 +57,4 @@ Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
  - <b>[Super New Roles](https://github.com/SuperNewRoles/SuperNewRoles) 様
    * sa
 <br/>
+
