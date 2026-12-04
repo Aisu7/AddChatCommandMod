@@ -28,7 +28,8 @@ Wikiは[こちら！](https://github.com/Aisu7/AddChatCommandMod/wiki)
 
 以下の二種類の機能を搭載しております。
 - チャットコマンド機能
-  * a
+  - just
+    - sisj
 - 利便アクティビティ機能
   * s
     ･ i
