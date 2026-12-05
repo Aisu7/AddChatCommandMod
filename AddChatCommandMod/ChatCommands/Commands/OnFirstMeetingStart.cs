@@ -14,7 +14,7 @@ class OnFirstMeetingStartSend : IAddChatCommand, ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#送信";
 
-    void IAddChatCommand.ExecuteAddChat(string argumentText, PlayerControl sourcePlayer)
+    void IAddChatCommand.ExecuteAddChat(string[] arguments, PlayerControl sourcePlayer)
     {
         if (!OnFirstMeetingStartStore.IsEnabled)
         {
@@ -34,7 +34,7 @@ class OnFirstMeetingStartSend : IAddChatCommand, ISendChatCommand
 
     }
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance )
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance )
     {
         if (!OnFirstMeetingStartStore.IsEnabled)
         {
@@ -65,7 +65,7 @@ class OnFirstMeetingStartSet : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#設定";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         if (!OnFirstMeetingStartStore.IsEnabled)
         {
@@ -97,7 +97,7 @@ class OnFirstMeetingStartSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnFirstMeetingStartStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("初回会議開始時メッセージを有効化しました。");
@@ -113,7 +113,7 @@ class OnFirstMeetingStartSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnFirstMeetingStartStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("初回会議開始時メッセージを無効化しました。");

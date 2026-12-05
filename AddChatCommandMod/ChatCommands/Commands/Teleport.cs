@@ -14,7 +14,7 @@ class TeleportSend : ISendChatCommand
     string IChatCommand.Description => "〇使い方\n!k {player名}  ・・・指定したプレイヤーをキルします。";
     string IChatCommand.DisplayName => "#テレポート";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
 
@@ -61,7 +61,7 @@ class TeleportSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         TeleportStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("キルコマンドを有効化しました。");
@@ -77,7 +77,7 @@ class TeleportSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         TeleportStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("キルコマンドを無効化しました。");

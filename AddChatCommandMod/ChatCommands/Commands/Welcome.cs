@@ -14,7 +14,7 @@ class WelcomeSend : IAddChatCommand, ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#送信";
 
-    void IAddChatCommand.ExecuteAddChat(string argumentText, PlayerControl sourcePlayer)
+    void IAddChatCommand.ExecuteAddChat(string[] arguments, PlayerControl sourcePlayer)
     {
         if (!WelcomeStore.IsEnabled)
         {
@@ -34,7 +34,7 @@ class WelcomeSend : IAddChatCommand, ISendChatCommand
 
     }
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance )
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance )
     {
         if (!WelcomeStore.IsEnabled)
         {
@@ -65,7 +65,7 @@ class WelcomeSet : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#設定";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         if (!WelcomeStore.IsEnabled)
         {
@@ -99,7 +99,7 @@ class WelcomeSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         WelcomeStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("入室メッセージを有効化しました。");
@@ -115,7 +115,7 @@ class WelcomeSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         WelcomeStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("入室メッセージを無効化しました。");

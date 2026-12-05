@@ -32,28 +32,6 @@ class KillSend : ISendChatCommand
             __instance.freeChatField.Clear();
             return false;
         }
-        
-        for (int i = 0; i < PlayerControl.AllPlayerControls.Count; i++)
-        {
-            PlayerControl player = PlayerControl.AllPlayerControls[i];
-            var playerName = player.Data.PlayerName;
-            AllPlayerCheckedData.Add(playerName,player);
-        }
-
-        if (AllPlayerCheckedData.TryGetValue(argumentText,out PlayerControl? argumentplayer))
-        {
-            VanillaRpc.MurderPlayer(argumentplayer);
-            VanillaRpc.SendLocalChat($"{argumentText} を処刑しました。");
-            __instance.freeChatField.Clear();
-            return false;
-        }
-        else
-        {
-            VanillaRpc.SendLocalChat($"{argumentText} というプレイヤー名が見つかりませんでした。");
-            __instance.freeChatField.Clear();
-            return false;
-        
-        }
     }
 }
 
@@ -65,7 +43,7 @@ class KillSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         KillStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("キルコマンドを有効化しました。");
@@ -81,7 +59,7 @@ class KillSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         KillStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("キルコマンドを無効化しました。");

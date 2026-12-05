@@ -13,7 +13,7 @@ class TemplateSend : IAddChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#送信";
 
-    void IAddChatCommand.ExecuteAddChat(string argumentText, PlayerControl sourcePlayer)
+    void IAddChatCommand.ExecuteAddChat(string[] arguments, PlayerControl sourcePlayer)
     {
         if (!MessageStore.IsEnabled)
         {
@@ -49,7 +49,7 @@ class TemplateSet : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#設定";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         if (!MessageStore.IsEnabled)
         {
@@ -83,7 +83,7 @@ class TemplateSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         MessageStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("メッセージを有効化しました。");
@@ -99,7 +99,7 @@ class TemplateSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         MessageStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("メッセージを無効化しました。");

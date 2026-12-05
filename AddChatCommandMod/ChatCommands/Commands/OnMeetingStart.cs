@@ -14,7 +14,7 @@ class OnMeetingStartSend : IAddChatCommand, ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#送信";
 
-    void IAddChatCommand.ExecuteAddChat(string argumentText, PlayerControl sourcePlayer)
+    void IAddChatCommand.ExecuteAddChat(string[] arguments, PlayerControl sourcePlayer)
     {
         if (!OnMeetingStartStore.IsEnabled)
         {
@@ -34,7 +34,7 @@ class OnMeetingStartSend : IAddChatCommand, ISendChatCommand
 
     }
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance )
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance )
     {
         if (!OnMeetingStartStore.IsEnabled)
         {
@@ -65,7 +65,7 @@ class OnMeetingStartSet : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#設定";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         if (!OnMeetingStartStore.IsEnabled)
         {
@@ -99,7 +99,7 @@ class OnMeetingStartSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnMeetingStartStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("会議開始時メッセージを有効化しました。");
@@ -115,7 +115,7 @@ class OnMeetingStartSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnMeetingStartStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("会議開始時メッセージを無効化しました。");

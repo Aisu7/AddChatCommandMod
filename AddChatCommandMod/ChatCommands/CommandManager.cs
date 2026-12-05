@@ -1,6 +1,4 @@
 using System.Reflection;
-using System.Linq;
-
 namespace AddChatCommandMod;
 
 static class Registry
@@ -50,11 +48,11 @@ static class AddChatCommandManager
 
             if (Commands.TryGetValue(commandKey, out IAddChatCommand? command))
             {
-                string argumentText = (commandKey.Length == chatMessage.Length)? chatMessage : chatMessage.Substring(commandKey.Length + 1);
-                isCommand = true;
-                Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{argumentText}\" としてコマンド処理されました。");
-                command.ExecuteAddChat(argumentText,player);
-                break;
+                // tokensの0からtokenCountまでスキップしてstring[]に格納する。
+                string[] arguments = tokens.Skip(tokenCount).ToArray();
+
+                Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");
+                command.ExecuteAddChat(arguments, player);
             }
         }
         if (!isCommand)
@@ -81,13 +79,11 @@ static class SendChatCommandManager
 
             if (Commands.TryGetValue(commandKey, out ISendChatCommand? command))
             {
-                string[] arguments;
-                foreach (arguments.Count in tokens.Count -= tokenCount)
-                {
-                    
-                }
-                Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{argumentText}\" としてコマンド処理されました。");
-                return command.ExecuteSendChat(argumentText,__instance);
+                // tokensの0からtokenCountまでスキップしてstring[]に格納する。
+                string[] arguments = tokens.Skip(tokenCount).ToArray();
+
+                Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");
+                return command.ExecuteSendChat(arguments, __instance);
             }
         }
         Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、非コマンドとして処理されました。");

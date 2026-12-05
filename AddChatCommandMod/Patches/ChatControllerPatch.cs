@@ -92,6 +92,8 @@ static class TogglePatch
     }
 }
 
+
+
 [HarmonyPatch(typeof(ChatController),nameof(ChatController.Update))]
 class UpdatePatch
 {
@@ -99,10 +101,13 @@ class UpdatePatch
     {
         if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined && AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return;
+
         if (!AmongUsClient.Instance.AmHost)
             return;
+
         if (__instance.IsClosedOrClosing)
             return;
+
         if ((UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl)) && UnityInput.Current.GetKey(UnityEngine.KeyCode.R))
         {
             if (!string.IsNullOrEmpty(SendChatPatch.lastchatText))
@@ -110,6 +115,7 @@ class UpdatePatch
                 __instance.freeChatField.textArea.SetText(SendChatPatch.lastchatText);
                 __instance.SendFreeChat();
                 __instance.freeChatField.textArea.Clear();
+                //要確認。クリアが送信の有無なんちゃら。
             }
         }
     }

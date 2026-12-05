@@ -13,7 +13,7 @@ class MessageSend : IAddChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#送信";
 
-    void IAddChatCommand.ExecuteAddChat(string argumentText, PlayerControl sourcePlayer)
+    void IAddChatCommand.ExecuteAddChat(string[] arguments, PlayerControl sourcePlayer)
     {
         if (!MessageStore.IsEnabled)
         {
@@ -29,9 +29,20 @@ class MessageSend : IAddChatCommand
             return;
         }
 
-        if (sourcePlayer == AmongUsClient.Instance.AmHost && !sourcePlayer.Data.IsDead)
+        if (sourcePlayer == AmongUsClient.Instance.AmHost)
         {
-           VanillaRpc.SendAllClientsChat(MessageStore.Text); 
+            switch (arguments[0])
+            {
+                case "me":
+                    VanillaRpc.SendLocalChat(MessageStore.Text);
+                    break;
+                case "all":
+                    VanillaRpc.SendAllClientsChat(MessageStore.Text);
+                    break;
+                case "All":
+                    VanillaRpc.SendAllClientsChat(MessageStore.Text);
+                    break;
+            }
         }
         else
         {
@@ -49,7 +60,7 @@ class MessageSet : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#設定";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         if (!MessageStore.IsEnabled)
         {
@@ -83,7 +94,7 @@ class MessageSwitchOn : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#有効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         MessageStore.IsEnabled = true;
         VanillaRpc.SendAllClientsChat("メッセージを有効化しました。");
@@ -99,7 +110,7 @@ class MessageSwitchOff : ISendChatCommand
     string IChatCommand.Description => "";
     string IChatCommand.DisplayName => "#無効化";
 
-    bool ISendChatCommand.ExecuteSendChat(string argumentText, ChatController __instance)
+    bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         MessageStore.IsEnabled = false;
         VanillaRpc.SendAllClientsChat("メッセージを無効化しました。");

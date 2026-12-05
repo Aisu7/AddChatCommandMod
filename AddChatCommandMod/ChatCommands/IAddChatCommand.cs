@@ -2,5 +2,5 @@ namespace AddChatCommandMod;
 
 interface IAddChatCommand : IChatCommand
 {
-    void ExecuteAddChat(string text,PlayerControl sourcePlayer);
+    void ExecuteAddChat(string[] texttoken, PlayerControl sourcePlayer);
 }
