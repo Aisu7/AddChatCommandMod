@@ -5,7 +5,6 @@ namespace AddChatCommandMod;
 
 internal static class ChatCommandHelper
 {
-    readonly static 
     public static void
     public static void PlayerChooseHandle(string argument, bool OnlyIsAlive, Action action)
     {
