@@ -16,7 +16,7 @@ internal static class ChatCommandHelper
         
         if (arguments[0] == "me" || arguments[0] == "Me")
         {
-            
+            action()
         }
 
             if (AllPlayerCheckedData.TryGetValue(argumentText,out PlayerControl? argumentplayer))
