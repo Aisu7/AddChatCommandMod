@@ -5,6 +5,8 @@ namespace AddChatCommandMod;
 
 internal static class ChatCommandHelper
 {
+    readonly static 
+    public static void
     public static void PlayerChooseHandle(string argument, bool OnlyIsAlive, Action action)
     {
         string[] arguments = argument.Split(" ");
@@ -12,7 +14,7 @@ internal static class ChatCommandHelper
     }
     public static void PlayerChooseHandle(string[] arguments, bool OnlyIsAlive, Action action)
     {
-        Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
+        readonly static Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
         
         if (arguments[0] == "me" || arguments[0] == "Me")
         {
