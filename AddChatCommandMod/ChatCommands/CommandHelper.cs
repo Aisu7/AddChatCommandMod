@@ -18,17 +18,6 @@ internal static class ChatCommandHelper
         {
             
         }
-        for (int i = 0; i >= arguments.Length; i++)
-        {
-            arguments[i];
-
-Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
-            for (int j = 0; j < PlayerControl.AllPlayerControls.Count; j++)
-            {
-                PlayerControl player = PlayerControl.AllPlayerControls[j];
-                var playerName = player.Data.PlayerName;
-                AllPlayerCheckedData.Add(playerName,player);
-            }
 
             if (AllPlayerCheckedData.TryGetValue(argumentText,out PlayerControl? argumentplayer))
             {
