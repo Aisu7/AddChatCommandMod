@@ -8,11 +8,15 @@ class ShipStatusPatch
 {
     static void Postfix(ShipStatus __instance)
     {
-       if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined)
+       if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return;
 
         if (!AmongUsClient.Instance.AmHost)
             return;
+
+        //プレイヤー取得はロビーの方のパッチにする。
+
+        
 
         
          
