@@ -1,13 +1,14 @@
 using System.Collections;
 using HarmonyLib;
 using InnerNet;
+using UnityEngine;
 
 namespace AddChatCommandMod;
+
 // InnerNet.GameListing.大事。
 [HarmonyPatch(typeof(AmongUsClient),nameof(AmongUsClient.CreatePlayer))]
 class CreatePlayerPatch
 {
-    public static readonly List<PlayerControl> InGamePlayer = new();
     // 使いやすいようにリストを追加していくのもありですね。
 
     static void Postfix(ClientData __0)
@@ -35,10 +36,9 @@ class CreatePlayerPatch
         
         var player = clientData.Character;
 
-        if (!InGamePlayer.Contains(player))
+        if (!ChatCommandHelper.InGamePlayer.ContainsValue(player))
         {
-            InGamePlayer.Add(player);
+            ChatCommandHelper.InGamePlayer.Add(player.name,player);
         }
-        InGamePlayer.Add(player);
     }
 }
