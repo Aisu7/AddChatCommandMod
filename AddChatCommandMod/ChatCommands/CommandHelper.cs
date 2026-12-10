@@ -42,21 +42,7 @@ class ChatCommandHelper
         }
         
         var players = GetPlayerByPlayerName(arguments);
-
-            //if (AllPlayerCheckedData.TryGetValue(argumentText,out PlayerControl? argumentplayer))
-            //{
-                VanillaRpc.MurderPlayer(argumentplayer);
-                VanillaRpc.SendLocalChat($"{argumentText} を処刑しました。");
-                __instance.freeChatField.Clear();
-                //return false;
-            //}
-            //else
-            //{
-                VanillaRpc.SendLocalChat($"{argumentText} というプレイヤー名が見つかりませんでした。");
-                __instance.freeChatField.Clear();
-                return false;
-            
-            //}
+                VanillaRpc.SendLocalChat($"{argumentText} というプレイヤー名が見つかりませんでした];
             
         }
         
