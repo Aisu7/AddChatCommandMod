@@ -18,7 +18,7 @@ class ChatCommandHelper
             {
                 
                 //処理を書く
-                players.AddRange(PlayerControl.AllPlayersControl.ToArray().Where(p => p != players.Contains(p)).Where(p => onlyIsAlive || !p.Data.IsDead);
+                players.AddRange(PlayerControl.AllPlayersControl.ToArray().Where(p => p != players.Contains(p)).Where(p => !onlyIsAlive || !p.Data.IsDead);
                 break;
             }
             else (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
