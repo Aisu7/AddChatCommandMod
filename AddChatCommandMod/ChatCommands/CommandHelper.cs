@@ -8,15 +8,16 @@ class ChatCommandHelper
 {
     public static readonly Dictionary<string, PlayerControl> InGamePlayer = new();
 
-    public static PlayerControl[] GetPlayersByPlayerNames(string[] playersNames)
+    public static PlayerControl[] GetPlayersByPlayerNames(string[] playersNames,bool OnlyIsAlive)
     {
         List<PlayerControl> players = new();
         for(int i = 0;i < playerName.Length;i++)
         {
             
             if (playerNames[i].Equals("all",StringComparison.OrdinalIgnoreCase))
-            {//処理を書く
-                players.Add(_);
+            {
+                //処理を書く
+                players.Add(PlayerControl.AllPlayersControl.ToArray().Where(p => p != players.Contain(p),p = OnlyIsAlive : _ ? !p.IsDead);
                 break;
             }
             else (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
