@@ -8,12 +8,20 @@ class ChatCommandHelper
 {
     public static readonly Dictionary<string, PlayerControl> InGamePlayer = new();
 
-    public static PlayerControl[] GetPlayerByPlayerName(string[] playerName)
+    public static PlayerControl[] GetPlayersByPlayerNames(string[] playersNames)
     {
         List<PlayerControl> players = new();
-        for(int i = 0;i >= playerName.Length;i++)
+        for(int i = 0;i < playerName.Length;i++)
         {
-            if (InGamePlayer.TryGetValue(playerName[i], out PlayerControl? player))
+            if (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
+            {
+                players.Add(PlayerControl.LocalPlayer);
+            }
+            else (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
+            {
+                
+            }
+            else (InGamePlayer.TryGetValue(playerNames[i], out PlayerControl? player))
             {
                 players.Add(player);
             }
@@ -32,16 +40,17 @@ class ChatCommandHelper
         string[] arguments = argument.Split(" ");
         PlayerChooseHandle(arguments, OnlyIsAlive, action);
     }
+    
     public static void PlayerChooseHandle(string[] arguments, bool OnlyIsAlive, Action<PlayerControl> action)
     {
         Dictionary<string, PlayerControl> AllPlayerCheckedData = new();
         
         if (arguments[0].Equals("me",StringComparison.OrdinalIgnoreCase))
         {
-            action(PlayerControl.LocalPlayer);
+
         }
         
-        var players = GetPlayerByPlayerName(arguments);
+        var players = GetPlayersByPlayerNames(arguments);
                 VanillaRpc.SendLocalChat($"{argumentText} というプレイヤー名が見つかりませんでした];
             
         }
