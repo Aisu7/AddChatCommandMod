@@ -10,40 +10,30 @@ class ChatCommandHelper
 
     public static PlayerControl[] GetPlayersByPlayerNames(string[] playersNames,bool onlyIsAlive)
     {
-        List<PlayerControl> players = new();
-        for(int i = 0;i < playerName.Length;i++)
+        HashSet<PlayerControl> players = new();
+        List<string> notfoundplayers = new();
+        for(int i = 0;i < playerNames.Length;i++)
         {
             
             if (playerNames[i].Equals("all",StringComparison.OrdinalIgnoreCase))
             {
-                
-                //処理を書く
-                players.AddRange(PlayerControl.AllPlayersControl.ToArray().Where(p => p != players.Contains(p)).Where(p => !onlyIsAlive || !p.Data.IsDead);
+                players.AddRange(PlayerControl.AllPlayersControl.ToArray().Where(p => p != null && p.Data != null).Where(p => !onlyIsAlive || !p.Data.IsDead);
                 break;
             }
             else if (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
             {
-                if (players.Contains(PlayerControl.LocalPlayer))
-                {
-                    continue;
-                }
                 players.Add(PlayerControl.LocalPlayer);
             }
             else if (InGamePlayer.TryGetValue(playerNames[i], out PlayerControl? player))
             {
-                if (players.Contains(player))
-                {
-                    continue;
-                }
                 players.Add(player);
             }
             else
             {
-                //見つかりませんでした
-                continue;
+                notfoundplayers.Add(playerNames[i]);
             }
         }
-        
+        players.
         PlayerControl[] playerControl = players.ToArray();
         return playerControl;
     }
