@@ -15,25 +15,42 @@ class ChatCommandHelper
         for(int i = 0;i < playerNames.Length;i++)
         {
             
-            if (playerNames[i].Equals("all",StringComparison.OrdinalIgnoreCase))
+            if (playersNames[i].Equals("all",StringComparison.OrdinalIgnoreCase))
             {
-                players.AddRange(PlayerControl.AllPlayersControl.ToArray().Where(p => p != null && p.Data != null).Where(p => !onlyIsAlive || !p.Data.IsDead);
-                break;
+                if (players != null)
+                {
+                    notfoundplayers.AddRange(players.All);
+                }
+                players.UnionWith(PlayerControl.AllPlayersControl.ToArray().Where(p => p != null && p.Data != null).Where(p => !onlyIsAlive || !p.Data.IsDead);
             }
-            else if (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
+            else if (playersNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
             {
-                players.Add(PlayerControl.LocalPlayer);
+                bool isUnique = players.Add(PlayerControl.LocalPlayer);
+                if (!isUnique)
+                {
+                    notfoundplayers.Add(playersNames[i]);
+                }
             }
             else if (InGamePlayer.TryGetValue(playerNames[i], out PlayerControl? player))
             {
-                players.Add(player);
+                bool isUnique = players.Add(player);
+                if (!isUnique)
+                {
+                    notfoundplayers.Add(playersNames[i]);
+                }
             }
             else
             {
-                notfoundplayers.Add(playerNames[i]);
+                notfoundplayers.Add(playersNames[i]);
             }
         }
-        players.
+                                  
+        if (notfoundplayers != null)
+        {
+            var duplicateslist = notfoundplayers.GroupBy(name => name).Where(name.Count() > 1).Select(name => $"{name}×{name.Count()}個");
+            string[] text = duplicateslist.ToArray();
+            
+        }
         PlayerControl[] playerControl = players.ToArray();
         return playerControl;
     }
