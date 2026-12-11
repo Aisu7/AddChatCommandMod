@@ -21,7 +21,7 @@ class ChatCommandHelper
                 players.AddRange(PlayerControl.AllPlayersControl.ToArray().Where(p => p != players.Contains(p)).Where(p => !onlyIsAlive || !p.Data.IsDead);
                 break;
             }
-            else (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
+            else if (playerNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
             {
                 if (players.Contains(PlayerControl.LocalPlayer))
                 {
@@ -29,9 +29,9 @@ class ChatCommandHelper
                 }
                 players.Add(PlayerControl.LocalPlayer);
             }
-            else (InGamePlayer.TryGetValue(playerNames[i], out PlayerControl? player))
+            else if (InGamePlayer.TryGetValue(playerNames[i], out PlayerControl? player))
             {
-                if (players.COntains(player))
+                if (players.Contains(player))
                 {
                     continue;
                 }
