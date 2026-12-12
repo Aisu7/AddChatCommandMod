@@ -74,7 +74,7 @@ static class VanillaRpc
             player = PlayerControl.AllPlayerControls.ToArray().Where(x => x != null && x.Data != null && !x.Data.IsDead).OrderBy(x => x.PlayerId).FirstOrDefault();
             if (player == null)
             {
-                Logger.AddChatCommandModLog(Logger.Log.LogInfo,"SelectChatSenderで生存playerが0のため、ホストが送信をします。");
+                AddChatCommandModLog.LogInfo("SelectChatSenderで生存playerが0のため、ホストが送信をします。");
                 return PlayerControl.LocalPlayer;
             }
                 

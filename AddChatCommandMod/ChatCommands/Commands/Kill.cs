@@ -20,7 +20,7 @@ class KillSend : ISendChatCommand
 
         if (!KillStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage("IsEnable == falseです");
             VanillaRpc.SendLocalChat("そのコマンドは無効化されています");
             __instance.freeChatField.Clear();
             return false;
@@ -32,6 +32,7 @@ class KillSend : ISendChatCommand
             __instance.freeChatField.Clear();
             return false;
         }
+        return false;
     }
 }
 

@@ -22,13 +22,13 @@ public class Main : BasePlugin
         harmony.PatchAll();
 
         int patchedCount = harmony.GetPatchedMethods().Count();
-        Logger.Log.LogInfo($"[Main] Harmony適用済みメソッド数: {patchedCount}");
+        AddChatCommandModLog.LogInfo($"[Main] Harmony適用済みメソッド数: {patchedCount}");
         foreach (var m in harmony.GetPatchedMethods())
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"{dynamicName},パッチ済み: {m.DeclaringType?.Name}.{m.Name}");
+            AddChatCommandModLog.LogInfo($"{dynamicName},パッチ済み: {m.DeclaringType?.Name}.{m.Name}");
         }
 
-        Logger.AddChatCommandModLog(Logger.Log.LogInfo,"AddChatCommanderMod Loaded!");
+        AddChatCommandModLog.LogInfo("AddChatCommanderMod Loaded!");
 
     }
 }
@@ -41,14 +41,14 @@ class ResourceManager
         // 全ファイル名分、nameへの代入を繰り返す
         foreach (string? name in typeof(Main).Assembly.GetManifestResourceNames())
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"Resource: {name}");
+            AddChatCommandModLog.LogInfo($"Resource: {name}");
             if (name.StartsWith("AddChatCommandMod.AddChatCommandMod.Resources."))
             {
                 using (Stream? stream = typeof(Main).Assembly.GetManifestResourceStream(name))
                 {
                     if (stream == null)
                     {
-                        Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"Resource: {name}がnull");
+                        AddChatCommandModLog.LogInfo($"Resource: {name}がnull");
                         continue;
                     }
                     string[] nameParts = name.Split(".");
@@ -70,7 +70,7 @@ class ResourceManager
             return fileData;
         else
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"ファイル名: {name}はSavedFilesに保存されておらず、取り出せませんでした。");
+            AddChatCommandModLog.LogInfo($"ファイル名: {name}はSavedFilesに保存されておらず、取り出せませんでした。");
             return null;
         }
     }

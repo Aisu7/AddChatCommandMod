@@ -51,13 +51,13 @@ static class AddChatCommandManager
                 // tokensの0からtokenCountまでスキップしてstring[]に格納する。
                 string[] arguments = tokens.Skip(tokenCount).ToArray();
 
-                Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");
+                AddChatCommandModLog.LogInfo($"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");
                 command.ExecuteAddChat(arguments, player);
             }
         }
         if (!isCommand)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、非コマンドとして処理されました。");
+            AddChatCommandModLog.LogInfo($"\"{chatMessage}\" は、非コマンドとして処理されました。");
         }
         
     }
@@ -82,11 +82,11 @@ static class SendChatCommandManager
                 // tokensの0からtokenCountまでスキップしてstring[]に格納する。
                 string[] arguments = tokens.Skip(tokenCount).ToArray();
 
-                Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");
+                AddChatCommandModLog.LogInfo($"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");
                 return command.ExecuteSendChat(arguments, __instance);
             }
         }
-        Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"\"{chatMessage}\" は、非コマンドとして処理されました。");
+        AddChatCommandModLog.LogInfo($"\"{chatMessage}\" は、非コマンドとして処理されました。");
         return true;
     }
 

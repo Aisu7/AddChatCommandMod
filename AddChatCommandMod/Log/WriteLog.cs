@@ -14,6 +14,10 @@ static class AddChatCommandModLog
         Write(Log.LogInfo, message, expression, file, line, member);
     }
 
+    public static void LogMessage(object message, [CallerArgumentExpression("message")] string expression = "", [CallerFilePath] string file = "", [CallerLineNumber] int line = 0, [CallerMemberName] string member = "")
+    {
+        Write(Log.LogMessage, message, expression, file, line, member);
+    }
     public static void LogWarning(object message, [CallerArgumentExpression("message")] string expression = "", [CallerFilePath] string file = "", [CallerLineNumber] int line = 0, [CallerMemberName] string member = "")
     {
         Write(Log.LogWarning, message, expression, file, line, member);

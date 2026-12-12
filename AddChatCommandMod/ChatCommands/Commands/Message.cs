@@ -17,32 +17,22 @@ class MessageSend : IAddChatCommand
     {
         if (!MessageStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
             // 各クライアントに情報は送らない
+            AddChatCommandModLog.LogMessage("IsEnable == falseです");
             return;
         }    
 
         if (MessageStore.Text == "")
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage("Text == \"\" です");
             VanillaRpc.SendPrivateChat(sourcePlayer,"登録されたメッセージがありません。");
             return;
         }
 
         if (sourcePlayer == AmongUsClient.Instance.AmHost)
         {
-            switch (arguments[0])
-            {
-                case "me":
-                    VanillaRpc.SendLocalChat(MessageStore.Text);
-                    break;
-                case "all":
-                    VanillaRpc.SendAllClientsChat(MessageStore.Text);
-                    break;
-                case "All":
-                    VanillaRpc.SendAllClientsChat(MessageStore.Text);
-                    break;
-            }
+            var player = ChatCommandHelper.GetPlayersByPlayerNames(arguments, false);
+            //書きます
         }
         else
         {
@@ -64,22 +54,22 @@ class MessageSet : ISendChatCommand
     {
         if (!MessageStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage(MessageStore.IsEnabled);
             __instance.freeChatField.Clear();
             return false;
         }
         //　IsNullOrWhiteSpace ⊂ IsNullOrEmpty らしい。
-        if (string.IsNullOrWhiteSpace(argumentText))
+        if (string.IsNullOrWhiteSpace(arguments[0])) //要注意?
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage(arguments[0]);
             VanillaRpc.SendLocalChat("〇使い方\n!m s {設定したいテキスト}");
             __instance.freeChatField.Clear();
             return false;
         }
-        if (argumentText == "Clear")
-            MessageStore.Text = argumentText;
+        if (arguments[0] == "Clear")
+            MessageStore.Text = "";
         else
-           MessageStore.Text = argumentText; 
+           MessageStore.Text = string.Join(" ", arguments);
         VanillaRpc.SendAllClientsChat(MessageStore.Text);
         __instance.freeChatField.Clear();
         return false;

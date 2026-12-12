@@ -41,7 +41,7 @@ class SendChatPatch
 
         //翻訳試す仮の
         string kari = ModTranslations.GetString("COMMAND.NAME.MESSAGE");
-        Logger.AddChatCommandModLog(Logger.Log.LogInfo,$"{kari}:ほんやく");
+        AddChatCommandModLog.LogInfo($"{kari}:ほんやく");
 
         lastchatText = chatText;
         return SendChatCommandManager.SendChat(chatText, __instance);
@@ -80,14 +80,14 @@ static class TogglePatch
 
     public static void SetSelectedPlayerName(string? playerName)
     {
-        Logger.AddChatCommandModLog(Logger.Log.LogInfo, "FieldSetter Postfix called");
+        AddChatCommandModLog.LogInfo( "FieldSetter Postfix called");
         if (playerName != null)
         {
             _selectedPlayerName = playerName;
         }
         else
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogError,"_selectedPlayerName　が null です。}");
+            AddChatCommandModLog.LogError("_selectedPlayerName　が null です。}");
         }
     }
 }

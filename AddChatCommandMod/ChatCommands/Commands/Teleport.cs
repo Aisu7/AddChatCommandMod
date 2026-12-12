@@ -20,36 +20,12 @@ class TeleportSend : ISendChatCommand
 
         if (!TeleportStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage("IsEnable == falseです");
             VanillaRpc.SendLocalChat("そのコマンドは無効化されています");
             __instance.freeChatField.Clear();
             return false;
         }
-
-        
-
-
-        for (int i = 0; i < PlayerControl.AllPlayerControls.Count; i++)
-        {
-            PlayerControl player = PlayerControl.AllPlayerControls[i];
-            var playerName = player.Data.PlayerName;
-            AllPlayerCheckedData.Add(playerName,player);
-        }
-
-        if (AllPlayerCheckedData.TryGetValue(argumentText,out PlayerControl? argumentplayer))
-        {
-            VanillaRpc.MurderPlayer(argumentplayer);
-            VanillaRpc.SendLocalChat($"{argumentText} を処刑しました。");
-            __instance.freeChatField.Clear();
-            return false;
-        }
-        else
-        {
-            VanillaRpc.SendLocalChat($"{argumentText} というプレイヤー名が見つかりませんでした。");
-            __instance.freeChatField.Clear();
-            return false;
-        
-        }
+        return true;
     }
 }
 

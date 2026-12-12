@@ -3,10 +3,10 @@ using InnerNet;
 
 namespace AddChatCommandMod;
 
-[HarmonyPatch(typeof(LobbyBehabiour),nameof(LobbyBehabiour.Started)]
+[HarmonyPatch(typeof(LobbyBehaviour),nameof(LobbyBehaviour.Start))]
 class LobbyBehabiourPatch
 {
-    static void Prefix(LobbyBehabiour __instance)
+    static void Prefix(LobbyBehaviour __instance)
     {
         if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined)
             return;

@@ -18,14 +18,14 @@ class WelcomeSend : IAddChatCommand, ISendChatCommand
     {
         if (!WelcomeStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage(WelcomeStore.IsEnabled);
             // 各クライアントに情報は送らない
             return;
         }
 
         if (WelcomeStore.Text == "")
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage(WelcomeStore.Text);
             VanillaRpc.SendPrivateChat(sourcePlayer,"入室メッセージはありません。");
             return;
         }
@@ -38,14 +38,14 @@ class WelcomeSend : IAddChatCommand, ISendChatCommand
     {
         if (!WelcomeStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage(WelcomeStore.IsEnabled);
             __instance.freeChatField.Clear();
             return true;
         }
         
         if (WelcomeStore.Text == "")
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage(WelcomeStore.Text);
             VanillaRpc.SendLocalChat("登録された入室メッセージがありません。");
             __instance.freeChatField.Clear();
             return false;
@@ -69,23 +69,23 @@ class WelcomeSet : ISendChatCommand
     {
         if (!WelcomeStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage(WelcomeStore.IsEnabled);
             __instance.freeChatField.Clear();
             return false;
         }
         //　IsNullOrWhiteSpace ⊂ IsNullOrEmpty らしい。
-        if (string.IsNullOrWhiteSpace(argumentText))
+        if (string.IsNullOrWhiteSpace(arguments[0]))
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage(WelcomeStore.Text);
             VanillaRpc.SendLocalChat("Textが空です");
             __instance.freeChatField.Clear();
             return false;
         }
-        if (argumentText == "Clear")
-            WelcomeStore.Text = argumentText;
+        if (arguments[0] == "Clear")
+            WelcomeStore.Text = "";
         else
-           WelcomeStore.Text = argumentText; 
-        VanillaRpc.SendAllClientsChat(WelcomeStore.Text);
+            WelcomeStore.Text = string.Join(" ", arguments); 
+       // VanillaRpc.SendAllClientsChat(WelcomeStore.Text); //直す
         __instance.freeChatField.Clear();
         return false;
     }

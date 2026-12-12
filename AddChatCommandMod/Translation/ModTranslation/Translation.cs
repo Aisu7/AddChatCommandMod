@@ -29,7 +29,7 @@ static class ModTranslations
 
         if (translationStream == null)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogError, "TranslationsStreamがnullのため、翻訳を作成しませんでした。");
+            AddChatCommandModLog.LogError( "TranslationsStreamがnullのため、翻訳を作成しませんでした。");
             return;
         }
         
@@ -54,7 +54,7 @@ static class ModTranslations
                     
                     if(row.Length < 3)
                     {
-                        Logger.AddChatCommandModLog(Logger.Log.LogWarning, $"{row[0]}の翻訳が不足しています");
+                        AddChatCommandModLog.LogWarning( $"{row[0]}の翻訳が不足しています");
                         continue;
                     }
                     
@@ -64,7 +64,7 @@ static class ModTranslations
         }
         catch(Exception ex)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogError, $"翻訳処理中に例外{ex}が発生。");
+            AddChatCommandModLog.LogError( $"翻訳処理中に例外{ex}が発生。");
         }
     }
             
@@ -75,7 +75,7 @@ static class ModTranslations
     {
         if (Translations.ContainsKey(key))
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogWarning, $"[{key}]の翻訳が重複しています。上書きします");
+            AddChatCommandModLog.LogWarning( $"[{key}]の翻訳が重複しています。上書きします");
             Translations.Remove(key);
         }
 
@@ -88,7 +88,7 @@ static class ModTranslations
             return value;
         else
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogWarning, $"[{key}]の翻訳が未設定");
+            AddChatCommandModLog.LogWarning( $"[{key}]の翻訳が未設定");
             return key;
         }
     }

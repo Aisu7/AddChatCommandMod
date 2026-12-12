@@ -18,14 +18,14 @@ class OnFirstMeetingStartSend : IAddChatCommand, ISendChatCommand
     {
         if (!OnFirstMeetingStartStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage("IsEnable == falseです");
             // 各クライアントに情報は送らない
             return;
         }
 
         if (OnFirstMeetingStartStore.Text == "")
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage("Text == \"\" です");
             VanillaRpc.SendPrivateChat(sourcePlayer,"初回会議開始時メッセージはありません。");
             return;
         }
@@ -38,14 +38,14 @@ class OnFirstMeetingStartSend : IAddChatCommand, ISendChatCommand
     {
         if (!OnFirstMeetingStartStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage("IsEnable == falseです");
             __instance.freeChatField.Clear();
             return true;
         }
         
         if (OnFirstMeetingStartStore.Text == "")
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage("Text == \"\" です");
             VanillaRpc.SendLocalChat("登録された初回会議開始時メッセージがありません。");
             __instance.freeChatField.Clear();
             return false;
@@ -69,20 +69,22 @@ class OnFirstMeetingStartSet : ISendChatCommand
     {
         if (!OnFirstMeetingStartStore.IsEnabled)
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"IsEnable == falseです");
+            AddChatCommandModLog.LogMessage("IsEnable == falseです");
             __instance.freeChatField.Clear();
             return false;
         }
         //　IsNullOrWhiteSpace ⊂ IsNullOrEmpty らしい。
-        if (string.IsNullOrWhiteSpace(argumentText))
+        if (string.IsNullOrWhiteSpace(arguments[0]))
         {
-            Logger.AddChatCommandModLog(Logger.Log.LogMessage,"Text == \"\" です");
+            AddChatCommandModLog.LogMessage("Text == \"\" です");
             VanillaRpc.SendLocalChat("Textが空です");
             __instance.freeChatField.Clear();
             return false;
         }
-
-        OnFirstMeetingStartStore.Text = argumentText;
+        if (arguments[0] == "Clear")
+            OnFirstMeetingStartStore.Text = "";
+        else
+           OnFirstMeetingStartStore.Text = string.Join(" ", arguments); 
         VanillaRpc.SendAllClientsChat(OnFirstMeetingStartStore.Text);
         __instance.freeChatField.Clear();
         return false;

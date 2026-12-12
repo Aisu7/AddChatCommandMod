@@ -17,7 +17,7 @@ class SelectPatch
         if (UnityInput.Current.GetKey(UnityEngine.KeyCode.LeftControl) || UnityInput.Current.GetKey(UnityEngine.KeyCode.RightControl))
         {
             TogglePatch.SetSelectedPlayerName(GameData.Instance.GetPlayerById(__instance.PlayerId).PlayerName);
-            Logger.AddChatCommandModLog(Logger.Log.LogInfo,"PlayerVoteArea Postfix　ifの処理完了起動");
+            AddChatCommandModLog.LogInfo("PlayerVoteArea Postfix　ifの処理完了起動");
         }
     }
 }

@@ -1,10 +1,10 @@
-using HarmonyLib;
+/*using HarmonyLib;
 using System.Collections;
 
 namespace AddChatCommandMod;
 
 // 1回めの起動
-[HarmonyPatch(typeof(MainMenuManager),nameof(MainMenuManager.Awaken))]
+[HarmonyPatch(typeof(MainMenuManager),nameof(MainMenuManager.Awake))]
 static class AwakenPatch
 {
     
@@ -24,4 +24,4 @@ static class StartPatch
         if (?? == null || ?? == ??)
             return;
     }
-}
+}*/
