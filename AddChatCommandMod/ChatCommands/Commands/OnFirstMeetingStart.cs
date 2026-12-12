@@ -26,11 +26,11 @@ class OnFirstMeetingStartSend : IAddChatCommand, ISendChatCommand
         if (OnFirstMeetingStartStore.Text == "")
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendPrivateChat(sourcePlayer,"初回会議開始時メッセージはありません。");
+            VanillaRpc.Chat.SendPrivateChat(sourcePlayer,"初回会議開始時メッセージはありません。");
             return;
         }
 
-        VanillaRpc.SendPrivateChat(sourcePlayer,OnFirstMeetingStartStore.Text);
+        VanillaRpc.Chat.SendPrivateChat(sourcePlayer,OnFirstMeetingStartStore.Text);
 
     }
 
@@ -46,11 +46,11 @@ class OnFirstMeetingStartSend : IAddChatCommand, ISendChatCommand
         if (OnFirstMeetingStartStore.Text == "")
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendLocalChat("登録された初回会議開始時メッセージがありません。");
+            VanillaRpc.Chat.SendLocalChat("登録された初回会議開始時メッセージがありません。");
             __instance.freeChatField.Clear();
             return false;
         }
-        VanillaRpc.SendLocalChat(OnFirstMeetingStartStore.Text);
+        VanillaRpc.Chat.SendLocalChat(OnFirstMeetingStartStore.Text);
         __instance.freeChatField.Clear();
         return true;
     }
@@ -77,7 +77,7 @@ class OnFirstMeetingStartSet : ISendChatCommand
         if (string.IsNullOrWhiteSpace(arguments[0]))
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendLocalChat("Textが空です");
+            VanillaRpc.Chat.SendLocalChat("Textが空です");
             __instance.freeChatField.Clear();
             return false;
         }
@@ -85,7 +85,7 @@ class OnFirstMeetingStartSet : ISendChatCommand
             OnFirstMeetingStartStore.Text = "";
         else
            OnFirstMeetingStartStore.Text = string.Join(" ", arguments); 
-        VanillaRpc.SendAllClientsChat(OnFirstMeetingStartStore.Text);
+        VanillaRpc.Chat.SendAllClientsChat(OnFirstMeetingStartStore.Text);
         __instance.freeChatField.Clear();
         return false;
     }
@@ -102,7 +102,7 @@ class OnFirstMeetingStartSwitchOn : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnFirstMeetingStartStore.IsEnabled = true;
-        VanillaRpc.SendAllClientsChat("初回会議開始時メッセージを有効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("初回会議開始時メッセージを有効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
@@ -118,7 +118,7 @@ class OnFirstMeetingStartSwitchOff : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnFirstMeetingStartStore.IsEnabled = false;
-        VanillaRpc.SendAllClientsChat("初回会議開始時メッセージを無効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("初回会議開始時メッセージを無効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }

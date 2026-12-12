@@ -25,17 +25,17 @@ class TemplateSend : IAddChatCommand
         if (MessageStore.Text == "")
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendPrivateChat(sourcePlayer,"登録されたメッセージがありません。");
+            VanillaRpc.Chat.SendPrivateChat(sourcePlayer,"登録されたメッセージがありません。");
             return;
         }
 
         if (sourcePlayer == AmongUsClient.Instance.AmHost && !sourcePlayer.Data.IsDead)
         {
-           VanillaRpc.SendAllClientsChat(MessageStore.Text); 
+           VanillaRpc.Chat.SendAllClientsChat(MessageStore.Text); 
         }
         else
         {
-            VanillaRpc.SendPrivateChat(sourcePlayer,MessageStore.Text);
+            VanillaRpc.Chat.SendPrivateChat(sourcePlayer,MessageStore.Text);
         }
     }
 }
@@ -61,7 +61,7 @@ class TemplateSet : ISendChatCommand
         if (string.IsNullOrWhiteSpace(arguments[0]))
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendLocalChat("〇使い方\n!m s {設定したいテキスト}");
+            VanillaRpc.Chat.SendLocalChat("〇使い方\n!m s {設定したいテキスト}");
             __instance.freeChatField.Clear();
             return false;
         }
@@ -69,7 +69,7 @@ class TemplateSet : ISendChatCommand
             MessageStore.Text = "";
         else
            MessageStore.Text = string.Join(" ", arguments); 
-        VanillaRpc.SendAllClientsChat(MessageStore.Text);
+        VanillaRpc.Chat.SendAllClientsChat(MessageStore.Text);
         __instance.freeChatField.Clear();
         return false;
     }
@@ -86,7 +86,7 @@ class TemplateSwitchOn : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         MessageStore.IsEnabled = true;
-        VanillaRpc.SendAllClientsChat("メッセージを有効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("メッセージを有効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
@@ -102,7 +102,7 @@ class TemplateSwitchOff : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         MessageStore.IsEnabled = false;
-        VanillaRpc.SendAllClientsChat("メッセージを無効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("メッセージを無効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }

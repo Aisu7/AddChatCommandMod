@@ -6,63 +6,7 @@ namespace AddChatCommandMod;
 
 static class VanillaRpc
 {
-    public static void SendLocalChat(string message)
-    {
-        MessageWriter writer = 
-            AmongUsClient.Instance.StartRpcImmediately(
-            PlayerControl.LocalPlayer.NetId,
-            (byte)RpcCalls.SendChat,
-            SendOption.Reliable,
-            AmongUsClient.Instance.ClientId);
-        writer.Write(message);
-        AmongUsClient.Instance.FinishRpcImmediately(writer);
-    }
-    public static void SendPrivateChat(PlayerControl readerPlayer, string message)
-    {
-        var player = SelectChatSender();
-        MessageWriter writer =
-            AmongUsClient.Instance.StartRpcImmediately(
-            player.NetId,
-            (byte)RpcCalls.SendChat,
-            SendOption.Reliable,
-            readerPlayer.OwnerId);
-
-        writer.Write(message);
-        AmongUsClient.Instance.FinishRpcImmediately(writer);
-    }
-
-    // 通常通りにチャットが送信できる
-    public static void SendNormalChat(PlayerControl sourcePlayer, string message)
-    {
-        MessageWriter writer =
-            AmongUsClient.Instance.StartRpcImmediately(
-            sourcePlayer.NetId,
-            (byte)RpcCalls.SendChat,
-            SendOption.Reliable,
-            -1);
-
-        writer.Write(message);
-        AmongUsClient.Instance.FinishRpcImmediately(writer);
-    }
-
-    public static void SendAllClientsChat(string message)
-    {
-        var player = SelectChatSender();
-        MessageWriter writer =
-            AmongUsClient.Instance.StartRpcImmediately(
-            player.NetId,
-            (byte)RpcCalls.SendChat,
-            SendOption.Reliable,
-            -1);
-        
-        writer.Write(message);
-        AmongUsClient.Instance.FinishRpcImmediately(writer);
-        ChatController chatController = new();
-    }
-
-
-
-    static PlayerControl SelectChatSender()
+    private static PlayerControl SelectChatSender()
     {
         if (!PlayerControl.LocalPlayer.Data.IsDead)
         {
@@ -77,39 +21,149 @@ static class VanillaRpc
                 AddChatCommandModLog.LogInfo("SelectChatSenderで生存playerが0のため、ホストが送信をします。");
                 return PlayerControl.LocalPlayer;
             }
-                
+
             return player;
         }
-    
     }
 
-    public static void MurderPlayer(PlayerControl targetPlayer)
+// ==ChatClass==
+    public static class Chat
     {
-        var player = SelectChatSender();
-        if (targetPlayer.Data.IsDead)
+        public static void SendLocalChat(string message)
         {
+            MessageWriter writer = 
+                AmongUsClient.Instance.StartRpcImmediately(
+                PlayerControl.LocalPlayer.NetId,
+                (byte)RpcCalls.SendChat,
+                SendOption.Reliable,
+                AmongUsClient.Instance.ClientId);
+            writer.Write(message);
             
+            AmongUsClient.Instance.FinishRpcImmediately(writer);
         }
-        else
+
+
+        public static void SendPrivateChat(PlayerControl readerPlayer, string message)
         {
-            player.RpcMurderPlayer(targetPlayer,true);  
+            SendPrivateChat(new[] {readerPlayer}, message);
         }
-    }
+        public static void SendPrivateChat(PlayerControl[] readerPlayers, string message)
+        {
+            var player = SelectChatSender();
 
-    public static void TeleportPlayer(PlayerControl fromPlayer, PlayerControl toPlayer)
-    {
-        
-        MessageWriter writer =
-            AmongUsClient.Instance.StartRpcImmediately(
-            fromPlayer.NetId,
-            (byte)RpcCalls.SnapTo,
-            SendOption.Reliable,
-            toPlayer.OwnerId);
-            Vector2 vector2 = toPlayer.transform.position;
+            foreach(var readerPlayer in readerPlayers)
+            {
+                MessageWriter writer =
+                    AmongUsClient.Instance.StartRpcImmediately(
+                    player.NetId,
+                    (byte)RpcCalls.SendChat,
+                    SendOption.Reliable,
+                    readerPlayer.OwnerId);
+                writer.Write(message);
+                
+                AmongUsClient.Instance.FinishRpcImmediately(writer);
+            }
+        }
 
-            NetHelpers.WriteVector2(vector2,writer);
-            writer.Write((ushort)(fromPlayer.NetTransform.lastSequenceId + 2));
+
+        // 通常通りにチャットが送信できる
+        public static void SendNormalChat(PlayerControl sourcePlayer, string message)
+        {
+            Chat.SendNormalChat(new[] {sourcePlayer}, message);
+        }
+        public static void SendNormalChat(PlayerControl[] sourcePlayers, string message)
+        {
+            foreach(var sourcePlayer in sourcePlayers)
+            {
+                MessageWriter writer =
+                    AmongUsClient.Instance.StartRpcImmediately(
+                    sourcePlayer.NetId,
+                    (byte)RpcCalls.SendChat,
+                    SendOption.Reliable,
+                    -1);
+                writer.Write(message);
+
+                AmongUsClient.Instance.FinishRpcImmediately(writer);
+            }
+        }
+
+        public static void SendAllClientsChat(string message)
+        {
+            var player = SelectChatSender();
+            MessageWriter writer =
+                AmongUsClient.Instance.StartRpcImmediately(
+                player.NetId,
+                (byte)RpcCalls.SendChat,
+                SendOption.Reliable,
+                -1);
+            writer.Write(message);
 
             AmongUsClient.Instance.FinishRpcImmediately(writer);
+        }
+    }
+    
+
+
+// ==PlayerClass==
+    public class Player
+    {
+        public static void MurderPlayer(PlayerControl targetPlayers)
+        {
+            MurderPlayer(new[] {targetPlayers});
+        }
+        public static void MurderPlayer(PlayerControl[] targetPlayers)
+        {
+            var player = SelectChatSender();
+            foreach (var targetPlayer in targetPlayers)
+            {
+                if (targetPlayer.Data.IsDead)
+                {
+                    //意図あまりしていない動作なのでログ出す。
+                    continue;
+                }
+                else
+                {
+                    int attemptCount = 0;
+                    while (!targetPlayer.Data.IsDead)
+                    {
+                        player.RpcMurderPlayer(targetPlayer,true);
+                        attemptCount++;
+
+                        if (attemptCount >= 20)
+                        {
+                            //チャットに送信
+                            break;
+                        }
+                    }
+                }
+            }
+        }
+
+
+        public static void TeleportPlayer(PlayerControl fromPlayer, PlayerControl toPlayer)
+        {
+            TeleportPlayer(new[] {fromPlayer},toPlayer);
+        }
+        public static void TeleportPlayer(PlayerControl[] fromPlayers, PlayerControl toPlayer)
+        {
+            Vector2 vector2 = toPlayer.transform.position;
+            
+            foreach (var fromPlayer in fromPlayers)
+            {
+                //fromPlayer・・・移動するプレイヤー
+                //toPlayer・・・移動先となるプレイヤー
+                MessageWriter writer =
+                    AmongUsClient.Instance.StartRpcImmediately(
+                    fromPlayer.NetId,
+                    (byte)RpcCalls.SnapTo,
+                    SendOption.Reliable,
+                    toPlayer.OwnerId);     
+                NetHelpers.WriteVector2(vector2,writer);
+                writer.Write((ushort)(fromPlayer.NetTransform.lastSequenceId + 2));
+
+                AmongUsClient.Instance.FinishRpcImmediately(writer);        
+            }
+            
+        }
     }
 }

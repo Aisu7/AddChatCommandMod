@@ -52,17 +52,16 @@ class ChatCommandHelper
                 notfoundplayers.Add(playersNames[i]);
             }
         }
-
         
         if (notfoundplayers.Count != 0)
         {
             string[] text = notfoundplayers.ToArray();
-            VanillaRpc.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", text)}\" が見つかりませんでした。");
+            VanillaRpc.Chat.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", text)}\" が見つかりませんでした。");
         }
         if (duplicateplayers.Count != 0)
         {
             string[] duplicates = notfoundplayers.GroupBy(name => name).Select(group => $"{group}×{group.Count()}個").ToArray();
-            VanillaRpc.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", duplicates)}\" が重複しています。");
+            VanillaRpc.Chat.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", duplicates)}\" が重複しています。");
         }
         PlayerControl[] playerControl = players.ToArray();
         return playerControl;

@@ -26,11 +26,11 @@ class WelcomeSend : IAddChatCommand, ISendChatCommand
         if (WelcomeStore.Text == "")
         {
             AddChatCommandModLog.LogMessage(WelcomeStore.Text);
-            VanillaRpc.SendPrivateChat(sourcePlayer,"入室メッセージはありません。");
+            VanillaRpc.Chat.SendPrivateChat(sourcePlayer,"入室メッセージはありません。");
             return;
         }
 
-        VanillaRpc.SendPrivateChat(sourcePlayer,WelcomeStore.Text);
+        VanillaRpc.Chat.SendPrivateChat(sourcePlayer,WelcomeStore.Text);
 
     }
 
@@ -46,11 +46,11 @@ class WelcomeSend : IAddChatCommand, ISendChatCommand
         if (WelcomeStore.Text == "")
         {
             AddChatCommandModLog.LogMessage(WelcomeStore.Text);
-            VanillaRpc.SendLocalChat("登録された入室メッセージがありません。");
+            VanillaRpc.Chat.SendLocalChat("登録された入室メッセージがありません。");
             __instance.freeChatField.Clear();
             return false;
         }
-        VanillaRpc.SendLocalChat(WelcomeStore.Text);
+        VanillaRpc.Chat.SendLocalChat(WelcomeStore.Text);
         __instance.freeChatField.Clear();
         return true;
     }
@@ -77,7 +77,7 @@ class WelcomeSet : ISendChatCommand
         if (string.IsNullOrWhiteSpace(arguments[0]))
         {
             AddChatCommandModLog.LogMessage(WelcomeStore.Text);
-            VanillaRpc.SendLocalChat("Textが空です");
+            VanillaRpc.Chat.SendLocalChat("Textが空です");
             __instance.freeChatField.Clear();
             return false;
         }
@@ -85,7 +85,7 @@ class WelcomeSet : ISendChatCommand
             WelcomeStore.Text = "";
         else
             WelcomeStore.Text = string.Join(" ", arguments); 
-       // VanillaRpc.SendAllClientsChat(WelcomeStore.Text); //直す
+       // VanillaRpc.Chat.SendAllClientsChat(WelcomeStore.Text); //直す
         __instance.freeChatField.Clear();
         return false;
     }
@@ -102,7 +102,7 @@ class WelcomeSwitchOn : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         WelcomeStore.IsEnabled = true;
-        VanillaRpc.SendAllClientsChat("入室メッセージを有効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("入室メッセージを有効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
@@ -118,7 +118,7 @@ class WelcomeSwitchOff : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         WelcomeStore.IsEnabled = false;
-        VanillaRpc.SendAllClientsChat("入室メッセージを無効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("入室メッセージを無効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }

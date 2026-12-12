@@ -21,7 +21,7 @@ class TeleportSend : ISendChatCommand
         if (!TeleportStore.IsEnabled)
         {
             AddChatCommandModLog.LogMessage("IsEnable == falseです");
-            VanillaRpc.SendLocalChat("そのコマンドは無効化されています");
+            VanillaRpc.Chat.SendLocalChat("そのコマンドは無効化されています");
             __instance.freeChatField.Clear();
             return false;
         }
@@ -40,7 +40,7 @@ class TeleportSwitchOn : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         TeleportStore.IsEnabled = true;
-        VanillaRpc.SendAllClientsChat("キルコマンドを有効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("キルコマンドを有効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
@@ -56,7 +56,7 @@ class TeleportSwitchOff : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         TeleportStore.IsEnabled = false;
-        VanillaRpc.SendAllClientsChat("キルコマンドを無効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("キルコマンドを無効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }

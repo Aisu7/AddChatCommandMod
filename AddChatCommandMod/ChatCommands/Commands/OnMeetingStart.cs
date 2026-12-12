@@ -26,11 +26,11 @@ class OnMeetingStartSend : IAddChatCommand, ISendChatCommand
         if (OnMeetingStartStore.Text == "")
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendPrivateChat(sourcePlayer,"会議開始時メッセージはありません。");
+            VanillaRpc.Chat.SendPrivateChat(sourcePlayer,"会議開始時メッセージはありません。");
             return;
         }
 
-        VanillaRpc.SendPrivateChat(sourcePlayer,OnMeetingStartStore.Text);
+        VanillaRpc.Chat.SendPrivateChat(sourcePlayer,OnMeetingStartStore.Text);
 
     }
 
@@ -46,11 +46,11 @@ class OnMeetingStartSend : IAddChatCommand, ISendChatCommand
         if (OnMeetingStartStore.Text == "")
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendLocalChat("登録された会議開始時メッセージがありません。");
+            VanillaRpc.Chat.SendLocalChat("登録された会議開始時メッセージがありません。");
             __instance.freeChatField.Clear();
             return false;
         }
-        VanillaRpc.SendLocalChat(OnMeetingStartStore.Text);
+        VanillaRpc.Chat.SendLocalChat(OnMeetingStartStore.Text);
         __instance.freeChatField.Clear();
         return true;
     }
@@ -77,7 +77,7 @@ class OnMeetingStartSet : ISendChatCommand
         if (string.IsNullOrWhiteSpace(arguments[0]))
         {
             AddChatCommandModLog.LogMessage("Text == \"\" です");
-            VanillaRpc.SendLocalChat("Textが空です");
+            VanillaRpc.Chat.SendLocalChat("Textが空です");
             __instance.freeChatField.Clear();
             return false;
         }
@@ -85,7 +85,7 @@ class OnMeetingStartSet : ISendChatCommand
             OnMeetingStartStore.Text = "";
         else
            OnMeetingStartStore.Text = string.Join(" ", arguments); 
-        VanillaRpc.SendAllClientsChat(OnMeetingStartStore.Text);
+        VanillaRpc.Chat.SendAllClientsChat(OnMeetingStartStore.Text);
         __instance.freeChatField.Clear();
         return false;
     }
@@ -102,7 +102,7 @@ class OnMeetingStartSwitchOn : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnMeetingStartStore.IsEnabled = true;
-        VanillaRpc.SendAllClientsChat("会議開始時メッセージを有効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("会議開始時メッセージを有効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
@@ -118,7 +118,7 @@ class OnMeetingStartSwitchOff : ISendChatCommand
     bool ISendChatCommand.ExecuteSendChat(string[] arguments, ChatController __instance)
     {
         OnMeetingStartStore.IsEnabled = false;
-        VanillaRpc.SendAllClientsChat("会議開始時メッセージを無効化しました。");
+        VanillaRpc.Chat.SendAllClientsChat("会議開始時メッセージを無効化しました。");
         __instance.freeChatField.Clear();
         return false;
     }
