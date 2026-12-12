@@ -77,7 +77,7 @@ static class TogglePatch
 
     public static void SetSelectedPlayerName(string? playerName)
     {
-        AddChatCommandModLog.LogInfo( "FieldSetter Postfix called");
+        AddChatCommandModLog.LogInfo("FieldSetter Postfix called");
         if (playerName != null)
         {
             _selectedPlayerName = playerName;

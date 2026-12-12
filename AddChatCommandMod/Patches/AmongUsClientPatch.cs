@@ -42,3 +42,8 @@ class CreatePlayerPatch
         }
     }
 }
+
+[HarmonyPatch(typeof(AmongUsClient),nameof(AmongUsClient.RemovePlayer))]
+class RemovePlayerPatch
+{
+}
