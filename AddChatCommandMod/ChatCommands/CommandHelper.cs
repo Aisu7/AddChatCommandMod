@@ -60,7 +60,7 @@ class ChatCommandHelper
         }
         if (duplicateplayers.Count != 0)
         {
-            string[] duplicates = notfoundplayers.GroupBy(name => name).Select(group => $"{group}×{group.Count()}個").ToArray();
+            string[] duplicates = duplicateplayers.GroupBy(name => name).Select(group => $"{group}×{group.Count()}個").ToArray();
             VanillaRpc.Chat.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", duplicates)}\" が重複しています。");
         }
         PlayerControl[] playerControl = players.ToArray();
