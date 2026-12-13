@@ -1,4 +1,6 @@
 {
     "dotnet.backgroundAnalysis.compilerDiagnosticsScope": "fullSolution",
-    "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution"
+    "dotnet.backgroundAnalysis.analyzerDiagnosticsScope": "fullSolution",
+    "git.autofetch": true,
+    "git.autofetchPeriod": 180
 }
