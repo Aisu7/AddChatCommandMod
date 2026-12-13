@@ -1,0 +1,23 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Git: safe pull on folder open",
+            "type": "shell",
+            "command": "if [ -z \"$(git status --porcelain)\" ]; then git pull --ff-only; else echo '自動Pullをスキップ: 未コミットの変更があります'; fi",
+            "windows": {
+                "command": "if (git status --porcelain) { Write-Host '自動Pullをスキップ: 未コミットの変更があります' } else { git pull --ff-only }"
+            },
+            "linux": {
+                "command": "if [ -z \"$(git status --porcelain)\" ]; then git pull --ff-only; else echo '自動Pullをスキップ: 未コミットの変更があります'; fi"
+            },
+            "osx": {
+                "command": "if [ -z \"$(git status --porcelain)\" ]; then git pull --ff-only; else echo '自動Pullをスキップ: 未コミットの変更があります'; fi"
+            },
+            "problemMatcher": [],
+            "runOptions": {
+                "runOn": "folderOpen"
+            }
+        }
+    ]
+}
