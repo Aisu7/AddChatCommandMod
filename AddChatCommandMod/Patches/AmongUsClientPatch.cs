@@ -34,11 +34,10 @@ class CreatePlayerPatch
         if (clientData.Character == null)
             yield break;
         
-        var player = clientData.Character;
 
-        if (!ChatCommandHelper.InGamePlayer.ContainsValue(player))
+        if (!ChatCommandHelper.InGamePlayer.ContainsValue(clientData.Character))
         {
-            ChatCommandHelper.InGamePlayer.Add(player.name,player);
+            ChatCommandHelper.InGamePlayer.Add(clientData.Character.Data.PlayerName,clientData.Character);
         }
     }
 }
@@ -46,4 +45,24 @@ class CreatePlayerPatch
 [HarmonyPatch(typeof(AmongUsClient),nameof(AmongUsClient.RemovePlayer))]
 class RemovePlayerPatch
 {
+    static void Postfix(ClientData __0)
+    {
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined)
+            return;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+            
+
+        if (__0.Character == null)
+        {
+            //
+            return;
+        }
+
+        if (ChatCommandHelper.InGamePlayer.ContainsValue(__0.Character))
+        {
+            ChatCommandHelper.InGamePlayer.Remove(__0.Character.Data.PlayerName);
+        }
+    }
 }

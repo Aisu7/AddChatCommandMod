@@ -20,7 +20,7 @@ class ChatCommandHelper
             {
                 foreach (PlayerControl player in players)
                 {
-                        duplicateplayers.Add(player.Data.name);
+                    duplicateplayers.Add(player.Data.PlayerName);
                 }
                 players.UnionWith(PlayerControl.AllPlayerControls
                                   .ToArray()
@@ -66,21 +66,4 @@ class ChatCommandHelper
         PlayerControl[] playerControl = players.ToArray();
         return playerControl;
     }
-
-                                  
-    /*public static void PlayerChooseHandle(string argument, bool onlyIsAlive, Action<PlayerControl> action)
-    {
-        //名前がスペースの時の対策も考えたい。
-        string[] arguments = argument.Split(" ");
-        PlayerChooseHandle(arguments, onlyIsAlive, action);
-    }*/
-    
-    /*public static void PlayerChooseHandle(string[] arguments, bool onlyIsAlive, Action<PlayerControl> action)
-    {
-        var players = GetPlayersByPlayerNames(arguments, onlyIsAlive); 
-        foreach (PlayerControl player in players)
-        {
-            action(player);
-        }
-    }*/
 }
