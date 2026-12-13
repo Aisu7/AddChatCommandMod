@@ -42,7 +42,7 @@ static class AddChatCommandModLog
     static void Write(Action<object> action, object message, string expression, string file, int line = 0, string member = "")
     {
         string className = Path.GetFileNameWithoutExtension(file);
-            // "..." や $"..." や @"..." のように直接文字列リテラルで書かれた場合を判定
+        // "..." や $"..." や @"..." のように直接文字列リテラルで書かれた場合を判定
         bool isStringLiteral = expression.StartsWith("\"") || expression.StartsWith("$\"") || expression.StartsWith("@\"");
 
         // 文字列リテラルなら中身だけ、変数や式なら「変数名: 中身」にする

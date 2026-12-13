@@ -20,7 +20,7 @@ class ChatCommandHelper
             {
                 foreach (PlayerControl player in players)
                 {
-                        duplicateplayers.Add(player.Data.name);
+                    duplicateplayers.Add(player.Data.name);
                 }
                 players.UnionWith(PlayerControl.AllPlayerControls
                                   .ToArray()

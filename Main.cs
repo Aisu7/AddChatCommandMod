@@ -1,6 +1,7 @@
 ﻿using BepInEx;
 using BepInEx.Unity.IL2CPP;
 using HarmonyLib;
+using System.Runtime.CompilerServices;
 
 namespace AddChatCommandMod;
 
@@ -48,11 +49,17 @@ class ResourceManager
                 {
                     if (stream == null)
                     {
-                        AddChatCommandModLog.LogInfo($"Resource: {name}がnull");
+                        AddChatCommandModLog.LogInfo(name);
                         continue;
                     }
                     string[] nameParts = name.Split(".");
-                    string resourceName = nameParts[nameParts.Length - 1] + "." + nameParts[nameParts.Length];
+
+                    if (nameParts.Length < 2)
+                    {
+                        continue;
+                    }
+
+                    string resourceName = nameParts[nameParts.Length - 2] + "." + nameParts[nameParts.Length - 1];
                     using (var memoryStream = new MemoryStream())
                     {
                         stream.CopyTo(memoryStream);
@@ -64,15 +71,20 @@ class ResourceManager
     }
                                                     
 
-    public static byte[]? GetBytes(string name)
+    public static byte[]? GetBytes(string name, [CallerFilePath] string callerfile = "")
     {
-        if (SavedFiles.TryGetValue(name, out byte[]? fileData))
-            return fileData;
-        else
+        foreach(var file in SavedFiles)
         {
-            AddChatCommandModLog.LogInfo($"ファイル名: {name}はSavedFilesに保存されておらず、取り出せませんでした。");
-            return null;
+            if (file.Key.Contains(name, StringComparison.OrdinalIgnoreCase))
+            {
+                AddChatCommandModLog.LogInfo($"成功 : 呼び出されたファイル名: {name}を、ファイル: {callerfile}に、返り値: {file.Value}として処理しました。");
+                return file.Value;
+            }
+        
         }
+        
+        AddChatCommandModLog.LogMessage($"失敗 : ファイル名: {name}はSavedFilesに保存されておらず、ファイル: {callerfile}に、返り値: nullとして処理しました。。");
+        return null;
     }
 }
 

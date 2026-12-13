@@ -1,7 +1,7 @@
-using System.Collections;
 using HarmonyLib;
 using InnerNet;
 using UnityEngine;
+using BepInEx.Unity.IL2CPP.Utils.Collections;
 
 namespace AddChatCommandMod;
 
@@ -18,11 +18,11 @@ class CreatePlayerPatch
 
         if (!AmongUsClient.Instance.AmHost)
             return;
-
-        AmongUsClient.Instance.StartCoroutine(nameof(GetPlayerId),__0);
+            
+        HudManager.Instance.StartCoroutine(GetPlayerId(__0).WrapToIl2Cpp());
     }
 
-    static IEnumerator GetPlayerId(ClientData clientData)
+    static System.Collections.IEnumerator GetPlayerId(ClientData clientData)
     {
         float timeout = 10f;
         while (clientData.Character == null== true && timeout <= 0f)
