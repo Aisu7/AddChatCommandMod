@@ -20,7 +20,7 @@ class ChatCommandHelper
             {
                 foreach (PlayerControl player in players)
                 {
-                    duplicateplayers.Add(player.Data.name);
+                    duplicateplayers.Add(player.Data.PlayerName);
                 }
                 players.UnionWith(PlayerControl.AllPlayerControls
                                   .ToArray()
@@ -60,27 +60,10 @@ class ChatCommandHelper
         }
         if (duplicateplayers.Count != 0)
         {
-            string[] duplicates = notfoundplayers.GroupBy(name => name).Select(group => $"{group}×{group.Count()}個").ToArray();
+            string[] duplicates = duplicateplayers.GroupBy(name => name).Select(group => $"{group}×{group.Count()}個").ToArray();
             VanillaRpc.Chat.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", duplicates)}\" が重複しています。");
         }
         PlayerControl[] playerControl = players.ToArray();
         return playerControl;
     }
-
-                                  
-    /*public static void PlayerChooseHandle(string argument, bool onlyIsAlive, Action<PlayerControl> action)
-    {
-        //名前がスペースの時の対策も考えたい。
-        string[] arguments = argument.Split(" ");
-        PlayerChooseHandle(arguments, onlyIsAlive, action);
-    }*/
-    
-    /*public static void PlayerChooseHandle(string[] arguments, bool onlyIsAlive, Action<PlayerControl> action)
-    {
-        var players = GetPlayersByPlayerNames(arguments, onlyIsAlive); 
-        foreach (PlayerControl player in players)
-        {
-            action(player);
-        }
-    }*/
 }

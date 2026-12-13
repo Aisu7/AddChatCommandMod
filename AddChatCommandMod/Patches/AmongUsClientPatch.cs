@@ -5,14 +5,18 @@ using BepInEx.Unity.IL2CPP.Utils.Collections;
 
 namespace AddChatCommandMod;
 
-// InnerNet.GameListing.大事。
+// CreatePlayer自体はコールチンメゾットである
+// OnJoinPlayer(プレイヤーの参加リクエスト) -> CreatePlayer(リクエストを受けてChatacterを作る。入室拒否もここで判断。処理は別)
 [HarmonyPatch(typeof(AmongUsClient),nameof(AmongUsClient.CreatePlayer))]
 class CreatePlayerPatch
 {
     // 使いやすいようにリストを追加していくのもありですね。
 
+    // コールチンメゾットであるが、Postfixはコールチンの完了を待たずに開始される。
     static void Postfix(ClientData __0)
     {
+        AddChatCommandModLog.LogInfo("Postfix開始");
+
         if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Joined)
             return;
 
@@ -24,26 +28,54 @@ class CreatePlayerPatch
 
     static System.Collections.IEnumerator GetPlayerId(ClientData clientData)
     {
-        float timeout = 10f;
-        while (clientData.Character == null== true && timeout <= 0f)
-        {
-            timeout -= Time.deltaTime;
+        AddChatCommandModLog.LogInfo("GetPlayerId開始");
+
+        while (__0.Character == null && __0.InScene)
             yield return null;
-        }
 
-        if (clientData.Character == null)
+        AddChatCommandModLog.LogInfo($"待機終了 Character: {__0.Character != null}, InScene: {__0.InScene}");
+
+        if (__0.Character == null || !__0.InScene)
             yield break;
-        
-        var player = clientData.Character;
 
-        if (!ChatCommandHelper.InGamePlayer.ContainsValue(player))
+        VanillaRpc.Chat.SendPrivateChat(__0.Character, ModTranslations.GetString("WELCOMEMESSAGE0"));
+        AddChatCommandModLog.LogInfo("ウェルカムメッセージ送信");
+
+        if (!ChatCommandHelper.InGamePlayer.ContainsValue(__0.Character))
         {
-            ChatCommandHelper.InGamePlayer.Add(player.name,player);
+            ChatCommandHelper.InGamePlayer.Add(__0.Character.Data.PlayerName, __0.Character);
+            AddChatCommandModLog.LogInfo("辞書登録完了");
+        }
+        else
+        {
+            AddChatCommandModLog.LogInfo("登録済みのキャラクター");
         }
     }
 }
 
-[HarmonyPatch(typeof(AmongUsClient),nameof(AmongUsClient.RemovePlayer))]
+
+[HarmonyPatch(typeof(AmongUsClient),nameof(AmongUsClient.OnPlayerLeft))]
 class RemovePlayerPatch
 {
+    // Prefixにしないとデータ取得ができない可能性はあるのかな
+    static void Prefix(ClientData __0)
+    {
+        if (AmongUsClient.Instance.GameState == InnerNetClient.GameStates.NotJoined)
+            return;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+            
+
+        if (__0.Character == null)
+        {
+            //
+            return;
+        }
+
+        if (ChatCommandHelper.InGamePlayer.ContainsValue(__0.Character))
+        {
+            ChatCommandHelper.InGamePlayer.Remove(__0.Character.Data.PlayerName);
+        }
+    }
 }
