@@ -66,3 +66,12 @@ public class TestClass
         InGamePlayer.Add(player);
     }
 }*/
+
+using System.Collections;
+using HarmonyLib;
+using Hazel.Dtls;
+using InnerNet;
+using UnityEngine;
+
+
+namespace AddChatCommandMod;

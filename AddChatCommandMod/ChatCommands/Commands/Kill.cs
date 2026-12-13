@@ -1,4 +1,5 @@
 using InnerNet;
+using Microsoft.VisualBasic;
 
 namespace AddChatCommandMod;
 
@@ -32,7 +33,15 @@ class KillSend : ISendChatCommand
             __instance.freeChatField.Clear();
             return false;
         }
-        PlayerControl[] players = ChatCommandHelper.GetPlayersByPlayerNames(arguments, true);
+
+        if (arguments[0].IsNullOrWhiteSpace())
+        {
+            //
+            return false;
+        }
+
+        
+        PlayerControl[] players = ChatCommandHelper.GetPlayersByPlayerNames(string.Join(" ", arguments).Split(","), true);
         VanillaRpc.Player.MurderPlayer(players);
         return false;
     }
