@@ -26,7 +26,7 @@ class CreatePlayerPatch
         HudManager.Instance.StartCoroutine(GetPlayerId(__0).WrapToIl2Cpp());
     }
 
-    static System.Collections.IEnumerator GetPlayerId(ClientData clientData)
+    static System.Collections.IEnumerator GetPlayerId(ClientData __0)
     {
         AddChatCommandModLog.LogInfo("GetPlayerId開始");
 
