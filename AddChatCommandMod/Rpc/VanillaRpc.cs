@@ -119,6 +119,8 @@ static class VanillaRpc
                 if (targetPlayer.Data.IsDead)
                 {
                     //意図あまりしていない動作なのでログ出す。
+                    // !kill のほうは、GetPlayerByPlayerNameのOnlyIsAliveをtrueにしているため、意図していない動作
+                    AddChatCommandModLog.LogError($"MurderPlayerで死亡済みプレイヤーが選択されました。continueします。");
                     continue;
                 }
                 else
@@ -128,6 +130,11 @@ static class VanillaRpc
                     {
                         player.RpcMurderPlayer(targetPlayer,true);
                         attemptCount++;
+                        if (targetPlayer.Data.IsDead == true)
+                        {
+                            VanillaRpc.Chat.SendLocalChat($"{targetPlayer.Data.PlayerName}をキルしました。");
+                            AddChatCommandModLog.LogInfo($"MurderPlayerで{targetPlayer.Data.PlayerName}を正常にキルしました。");
+                        }
 
                         if (attemptCount >= 20)
                         {

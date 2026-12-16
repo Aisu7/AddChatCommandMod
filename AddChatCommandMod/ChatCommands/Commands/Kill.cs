@@ -36,13 +36,15 @@ class KillSend : ISendChatCommand
 
         if (arguments[0].IsNullOrWhiteSpace())
         {
-            //
+            VanillaRpc.Chat.SendLocalChat("〇使い方\n!kill {プレイヤー名（\",\" 区切りで複数指定可能）}");
+            __instance.freeChatField.Clear();
             return false;
         }
 
         
         PlayerControl[] players = ChatCommandHelper.GetPlayersByPlayerNames(string.Join(" ", arguments).Split(","), true);
         VanillaRpc.Player.MurderPlayer(players);
+        __instance.freeChatField.Clear();
         return false;
     }
 }
