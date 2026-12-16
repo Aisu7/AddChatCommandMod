@@ -6,7 +6,7 @@ namespace AddChatCommandMod;
 
 class ChatCommandHelper
 {
-    public static readonly Dictionary<string, PlayerControl> InGamePlayer = new();
+    public static readonly Dictionary<byte, PlayerControl> InGamePlayer = new();
 
     public static PlayerControl[] GetPlayersByPlayerNames(string[] playersNames, bool onlyIsAlive)
     {
@@ -27,6 +27,7 @@ class ChatCommandHelper
                                   .Where(p => p != null && p.Data != null)
                                   .Where(p => !onlyIsAlive || !p.Data.IsDead)
                                   );
+                                  continue;
             }
             else if (playersNames[i].Equals("me",StringComparison.OrdinalIgnoreCase))
             {
@@ -37,20 +38,31 @@ class ChatCommandHelper
                     {
                         duplicateplayers.Add(playersNames[i]);
                     }
-                }
-            }
-            else if (InGamePlayer.TryGetValue(playersNames[i], out PlayerControl? player))
-            {
-                bool isUnique = players.Add(player);
-                if (!isUnique)
-                {
-                    duplicateplayers.Add(playersNames[i]);
+                    continue;
                 }
             }
             else
             {
-                notfoundplayers.Add(playersNames[i]);
+                var sortedplayer = PlayerControl.AllPlayerControls
+                    .ToArray()
+                    .FirstOrDefault(p => p != null && 
+                                        p.Data != null && 
+                                        p.Data.PlayerName != null &&
+                                        p.Data.PlayerName.Equals(playersNames[i], StringComparison.OrdinalIgnoreCase) &&
+                                        (!onlyIsAlive || !p.Data.IsDead));
+                    
+                    if (sortedplayer != null)
+                    {
+                        bool isUnique = players.Add(sortedplayer);
+                    if (!isUnique)
+                    {
+                        duplicateplayers.Add(sortedplayer.Data.PlayerName);
+                    }
+                    continue;
+                }
             }
+
+            notfoundplayers.Add(playersNames[i]);
         }
         
         if (notfoundplayers.Count != 0)
@@ -60,7 +72,7 @@ class ChatCommandHelper
         }
         if (duplicateplayers.Count != 0)
         {
-            string[] duplicates = duplicateplayers.GroupBy(name => name).Select(group => $"{group}×{group.Count()}個").ToArray();
+            string[] duplicates = duplicateplayers.GroupBy(name => name).Select(group => $"{group.Key}×{group.Count() + 1}個").ToArray();
             VanillaRpc.Chat.SendLocalChat($"以下のプレイヤー名: \"{string.Join("\", ", duplicates)}\" が重複しています。");
         }
         PlayerControl[] playerControl = players.ToArray();

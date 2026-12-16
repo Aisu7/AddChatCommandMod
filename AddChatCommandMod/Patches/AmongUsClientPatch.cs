@@ -29,27 +29,48 @@ class CreatePlayerPatch
     static System.Collections.IEnumerator GetPlayerId(ClientData __0)
     {
         AddChatCommandModLog.LogInfo("GetPlayerId開始");
+        float waittime = 10f;
+        while (waittime > 0f)
+        {
+            // __0.Characterが作られてないだけで、__0は退出以外nullになることがほとんどない
+            if (__0 == null || __0.InScene == false)
+            {
+                AddChatCommandModLog.LogInfo("待機中断: クライアントが切断されました");
+                yield break;
+            }
 
-        while (__0.Character == null && __0.InScene)
+            if (__0.Character != null && 
+                __0.Character.Data != null && 
+                __0.Character.Data.PlayerId != byte.MaxValue)
+            {
+                break;
+            }
+
+            waittime -= Time.deltaTime;
             yield return null;
-
+        }
+        
         AddChatCommandModLog.LogInfo($"待機終了 Character: {__0.Character != null}, InScene: {__0.InScene}");
 
-        if (__0.Character == null || !__0.InScene)
+        if (__0 == null || __0.Character == null || __0.Character.Data == null || __0.InScene == false || __0.Character.Data.PlayerId == byte.MaxValue)
             yield break;
-
-        VanillaRpc.Chat.SendPrivateChat(__0.Character, ModTranslations.GetString("WELCOMEMESSAGE0"));
-        AddChatCommandModLog.LogInfo("ウェルカムメッセージ送信");
 
         if (!ChatCommandHelper.InGamePlayer.ContainsValue(__0.Character))
         {
-            ChatCommandHelper.InGamePlayer.Add(__0.Character.Data.PlayerName, __0.Character);
+            ChatCommandHelper.InGamePlayer[__0.Character.Data.PlayerId] = __0.Character;
             AddChatCommandModLog.LogInfo("辞書登録完了");
         }
         else
-        {
             AddChatCommandModLog.LogInfo("登録済みのキャラクター");
+
+        yield return new WaitForSeconds(0.5f);
+
+        if (__0.Character != null && __0.InScene)
+        {
+            VanillaRpc.Chat.SendPrivateChat(__0.Character, ModTranslations.GetString("WELCOMEMESSAGE0"));
+            AddChatCommandModLog.LogInfo("ウェルカムメッセージ送信");
         }
+
     }
 }
 
@@ -75,7 +96,7 @@ class RemovePlayerPatch
 
         if (ChatCommandHelper.InGamePlayer.ContainsValue(__0.Character))
         {
-            ChatCommandHelper.InGamePlayer.Remove(__0.Character.Data.PlayerName);
+            ChatCommandHelper.InGamePlayer.Remove(__0.Character.Data.PlayerId);
         }
     }
 }
