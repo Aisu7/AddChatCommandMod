@@ -69,9 +69,108 @@ public class TestClass
 
 using System.Collections;
 using HarmonyLib;
+using Hazel;
 using Hazel.Dtls;
 using InnerNet;
 using UnityEngine;
 
 
 namespace AddChatCommandMod;
+
+/*[HarmonyPatch(typeof(ShipStatus),nameof(ShipStatus.RpcUpdateSystem))]
+class RpcUpdateSystemPatch
+{
+    //仮
+    public static bool IsSabotageEnabled = true;
+    static bool Prefix(SystemTypes __0, MessageWriter __1)
+    {
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return true;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return true;
+
+        if (__0 == SystemTypes.Comms || 
+            __0 == SystemTypes.Electrical || 
+            __0 == SystemTypes.HeliSabotage || 
+            __0 == SystemTypes.LifeSupp || 
+            __0 == SystemTypes.MushroomMixupSabotage ||
+            __0 == SystemTypes.Reactor)
+        {
+            AddChatCommandModLog.LogInfo(__1);
+            return IsSabotageEnabled;  // ? true : false;
+        }
+        return true;
+    }
+
+
+    static void Postfix(ShipStatus __instance, SystemTypes __0, MessageWriter __1)
+    {
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+
+        if (IsSabotageEnabled)
+            return;
+
+        if(__instance.Systems.TryGetValue(__0, out ISystemType? value))
+        {
+            if (value.Equals(SystemTypes.Comms) || 
+                value.Equals(SystemTypes.Electrical) || 
+                value.Equals(SystemTypes.HeliSabotage) || 
+                value.Equals(SystemTypes.LifeSupp) || 
+                value.Equals(SystemTypes.MushroomMixupSabotage) ||
+                value.Equals(SystemTypes.Reactor))
+            {
+                __instance.RepairCriticalSabotages();
+            }
+        }
+        else
+        {
+            AddChatCommandModLog.LogMessage("Systems.TryGetValue()の結果がnull");
+        }
+    }
+}
+
+[HarmonyPatch(typeof(MapBehaviour),nameof(MapBehaviour.ShowSabotageMap))]
+class ShowSabotageMapPatch
+{
+    //仮
+    static bool Prefix(MapBehaviour __instance)
+    {
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return true;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return true;
+
+        if (RpcUpdateSystemPatch.IsSabotageEnabled == true)
+        {
+            __instance.ShowNormalMap();
+            return false;
+        }
+        return true;
+    }
+}
+
+[HarmonyPatch(typeof(SabotageSystemType),nameof(SabotageSystemType.SetInitialSabotageCooldown))]
+class SetInitialSabotageCooldownPatch
+{
+    //仮
+    static void Postfix(SabotageSystemType __instance)
+    {
+        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+
+        if (RpcUpdateSystemPatch.IsSabotageEnabled == true)
+        {
+            SabotageSystemType.SpecialSabDelay = float.MaxValue;
+        }
+    }
+}
+*/
