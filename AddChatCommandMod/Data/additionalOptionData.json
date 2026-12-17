@@ -1,1 +1,51 @@
+{
+    "maxPlayer" : 15,
+    "AddChatCommandMod" : {
+        "p-enabled" : true,
+        
+        "autoHaison" : {
+            "p-enabled" : false,
+            "untilSpawnPlayer" :
+            {
+                "p-enabled" : false,
+                "allplayer" : 
+                {
+                    "enabled" : false,
+                    "trigger" : 1
+                },
+                "onlyAliveplayer" : 
+                {
+                    "enabled" : false,
+                    "trigger" : 1  
+                }
+            },
+            "untilOnFirstMeetingFinished" :
+            {
+                "allplayer" : 
+                {
+                    "enabled" : false,
+                    "trigger" : 2
+                },
+                "onlyAliveplayer" : 
+                {
+                    "enabled" : false,
+                    "trigger" : 2  
+                }
+            },
+            "alltime" :
+            {
+                "allplayer" : 
+                {
+                    "enabled" : false,
+                    "trigger" : 10
+                },
+                "onlyAliveplayer" : 
+                {
+                    "enabled" : false,
+                    "trigger" : 4 
+                }
+            }
+        }
+    }
 
+}
