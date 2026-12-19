@@ -77,7 +77,7 @@ using UnityEngine;
 
 namespace AddChatCommandMod;
 
-/*[HarmonyPatch(typeof(ShipStatus),nameof(ShipStatus.RpcUpdateSystem))]
+[HarmonyPatch(typeof(ShipStatus),nameof(ShipStatus.RpcUpdateSystem))]
 class RpcUpdateSystemPatch
 {
     //仮
@@ -173,4 +173,4 @@ class SetInitialSabotageCooldownPatch
         }
     }
 }
-*/
+
