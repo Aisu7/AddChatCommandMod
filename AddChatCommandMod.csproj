@@ -8,27 +8,25 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
-  <!-- Windows：Among Us本体のBepInExを参照 -->
+  <!-- Windows：Among Us本体にインストールされているDLLを参照 -->
   <PropertyGroup Condition="'$(OS)' == 'Windows_NT'">
     <BepInExPath>$(AmongUs)/BepInEx</BepInExPath>
   </PropertyGroup>
 
-  <!-- Codespaces：プロジェクト内のDependenciesを参照 -->
-  <PropertyGroup Condition="'$(OS)' != 'Windows_NT'">
-    <BepInExPath>$(MSBuildProjectDirectory)/Dependencies/BepInEx</BepInExPath>
-  </PropertyGroup>
-
+  <!-- Codespaces：NuGetからゲームライブラリとBepInExを取得 -->
   <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
+    <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.789" PrivateAssets="all" />
   </ItemGroup>
 
-  <ItemGroup>
+  <!-- WindowsではローカルのBepInEx/interop DLLを参照 -->
+  <ItemGroup Condition="'$(OS)' == 'Windows_NT'">
 
     <Reference Include="0Harmony">
       <HintPath>$(BepInExPath)/core/0Harmony.dll</HintPath>
     </Reference>
 
-    <Reference Include="Assembly-CSharp" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="Assembly-CSharp">
       <HintPath>$(BepInExPath)/interop/Assembly-CSharp.dll</HintPath>
     </Reference>
 
@@ -40,7 +38,7 @@
       <HintPath>$(BepInExPath)/core/BepInEx.Unity.IL2CPP.dll</HintPath>
     </Reference>
 
-    <Reference Include="Hazel" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="Hazel">
       <HintPath>$(BepInExPath)/interop/Hazel.dll</HintPath>
     </Reference>
 
@@ -52,23 +50,23 @@
       <HintPath>$(BepInExPath)/interop/Il2CppSystem.dll</HintPath>
     </Reference>
 
-    <Reference Include="Unity.TextMeshPro" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="Unity.TextMeshPro">
       <HintPath>$(BepInExPath)/interop/Unity.TextMeshPro.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine">
       <HintPath>$(BepInExPath)/interop/UnityEngine.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.ImageConversionModule" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine.ImageConversionModule">
       <HintPath>$(BepInExPath)/interop/UnityEngine.ImageConversionModule.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.Physics2DModule" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine.Physics2DModule">
       <HintPath>$(BepInExPath)/interop/UnityEngine.Physics2DModule.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.CoreModule" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine.CoreModule">
       <HintPath>$(BepInExPath)/interop/UnityEngine.CoreModule.dll</HintPath>
     </Reference>
 
@@ -76,25 +74,27 @@
       <HintPath>$(BepInExPath)/interop/Il2Cppmscorlib.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.UI" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine.UI">
       <HintPath>$(BepInExPath)/interop/UnityEngine.UI.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.InputLegacyModule" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine.InputLegacyModule">
       <HintPath>$(BepInExPath)/interop/UnityEngine.InputLegacyModule.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.AudioModule" Condition="'$(OS)' == 'Windows_NT'">
+    <Reference Include="UnityEngine.AudioModule">
       <HintPath>$(BepInExPath)/interop/UnityEngine.AudioModule.dll</HintPath>
     </Reference>
 
+  </ItemGroup>
+
+  <ItemGroup>
     <EmbeddedResource Include="AddChatCommandMod/Resources/Translations/ModTranslations.csv">
       <LogicalName>AddChatCommandMod.AddChatCommandMod.Resources.Translations.ModTranslations.csv</LogicalName>
     </EmbeddedResource>
-        
+
     <EmbeddedResource Include="AddChatCommandMod/Resources/Images/AddChatCommandMod-Logo.png">
       <LogicalName>AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png</LogicalName>
     </EmbeddedResource>
   </ItemGroup>
 </Project>
-  
