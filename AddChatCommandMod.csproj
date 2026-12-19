@@ -18,13 +18,17 @@
     <BepInExPath>$(MSBuildProjectDirectory)/Dependencies/BepInEx</BepInExPath>
   </PropertyGroup>
 
+  <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
+    <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
+  </ItemGroup>
+
   <ItemGroup>
 
     <Reference Include="0Harmony">
       <HintPath>$(BepInExPath)/core/0Harmony.dll</HintPath>
     </Reference>
 
-    <Reference Include="Assembly-CSharp">
+    <Reference Include="Assembly-CSharp" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/Assembly-CSharp.dll</HintPath>
     </Reference>
 
@@ -36,7 +40,7 @@
       <HintPath>$(BepInExPath)/core/BepInEx.Unity.IL2CPP.dll</HintPath>
     </Reference>
 
-    <Reference Include="Hazel">
+    <Reference Include="Hazel" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/Hazel.dll</HintPath>
     </Reference>
 
@@ -48,23 +52,23 @@
       <HintPath>$(BepInExPath)/interop/Il2CppSystem.dll</HintPath>
     </Reference>
 
-    <Reference Include="Unity.TextMeshPro">
+    <Reference Include="Unity.TextMeshPro" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/Unity.TextMeshPro.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine">
+    <Reference Include="UnityEngine" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.ImageConversionModule">
+    <Reference Include="UnityEngine.ImageConversionModule" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.ImageConversionModule.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.Physics2DModule">
+    <Reference Include="UnityEngine.Physics2DModule" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.Physics2DModule.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.CoreModule">
+    <Reference Include="UnityEngine.CoreModule" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.CoreModule.dll</HintPath>
     </Reference>
 
@@ -72,15 +76,15 @@
       <HintPath>$(BepInExPath)/interop/Il2Cppmscorlib.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.UI">
+    <Reference Include="UnityEngine.UI" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.UI.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.InputLegacyModule">
+    <Reference Include="UnityEngine.InputLegacyModule" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.InputLegacyModule.dll</HintPath>
     </Reference>
 
-    <Reference Include="UnityEngine.AudioModule">
+    <Reference Include="UnityEngine.AudioModule" Condition="'$(OS)' == 'Windows_NT'">
       <HintPath>$(BepInExPath)/interop/UnityEngine.AudioModule.dll</HintPath>
     </Reference>
 
