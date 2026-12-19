@@ -1,13 +1,13 @@
 {
-    "maxPlayer" : 15,
     "AddChatCommandMod" : {
-        "p-enabled" : true,
-        
+        "parentEnabled" : true,
+        "maxPlayer" : 15,
+
         "autoHaison" : {
-            "p-enabled" : false,
+            "parentEnabled" : false,
             "untilSpawnPlayer" :
             {
-                "p-enabled" : false,
+                "parentEnabled" : false,
                 "allplayer" : 
                 {
                     "enabled" : false,
@@ -21,7 +21,7 @@
             },
             "untilOnFirstMeetingFinished" :
             {
-                "p-enabled" : false,
+                "parentEnabled" : false,
                 "allplayer" : 
                 {
                     "enabled" : false,
@@ -35,7 +35,7 @@
             },
             "alltime" :
             {
-                "p-enabled" : false,
+                "parentEnabled" : false,
                 "allplayer" : 
                 {
                     "enabled" : false,
@@ -47,7 +47,15 @@
                     "trigger" : 4 
                 }
             }
-        }
+        },
+        "ChatTranslation" : {
+            "parentEnabled" : false,
+            "languages" : ["日本語",
+                            "English",
+                            "简体中文",
+                            "繁体中文"]
+        },
+        "GuideButton" : true
     }
 
 }
