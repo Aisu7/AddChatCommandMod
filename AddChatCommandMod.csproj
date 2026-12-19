@@ -17,6 +17,7 @@
   <ItemGroup Condition="'$(OS)' != 'Windows_NT'">
     <PackageReference Include="AmongUs.GameLibs.Steam" Version="2026.9.29" PrivateAssets="all" />
     <PackageReference Include="BepInEx.Unity.IL2CPP" Version="6.0.0-be.789" PrivateAssets="all" />
+    <PackageReference Include="NextBepLoader.BepInEx.IL2CPP.MSBuild" Version="2.1.0-dev-6" PrivateAssets="all" />
   </ItemGroup>
 
   <!-- WindowsではローカルのBepInEx/interop DLLを参照 -->
