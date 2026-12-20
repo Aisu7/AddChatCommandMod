@@ -2,7 +2,5 @@
 **/obj/
 **/Dependencies/
 *.zip
-**/.devcontainer/
-**/.devcontainer.json
 .vs/
 .json/
