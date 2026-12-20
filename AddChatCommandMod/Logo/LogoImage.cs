@@ -1,9 +1,11 @@
-
+using UnityEngine;
 
 namespace AddChatCommandMod;
 
 
-public static class LogoImage
+public class LogoImage
 {
-    byte[] namaewakarann = ResourcesManager.GetBytes("Logo");
+    byte[]? namaewakarann = ResourceManager.GetBytes("Logo");
+
+    Texture2D texture2D = new(2,2);
 }
