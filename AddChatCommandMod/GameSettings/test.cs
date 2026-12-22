@@ -4,23 +4,17 @@ namespace AddChatCommandMod;
 
 public class ExGameSettings
 {
-    public bool ParentAddChatCommandModSettings { get; set; } = true;
-    public record ChildrenAddChatCommandModSettings(
-        byte MaxPlayer = 15,
-        bool ParentAutoHaison = false
-    );
-        public record ChildrenAutoHaison(
-            
-        );
+    [ExGameSettingsBool]
+    public bool AddChatCommandModSettings { get; set; } = true;
+    
+    [ExGameSettingsByte]
+    public byte MaxPlayer = 15;
+    [ExGameSettingsBool]
+    public bool AutoHaison = false;
 
-        public record ChildrenAutoHaison(
-
-        );
-
-            public record AutoHaisonMode
-            (
-                bool IsEnabled = false,
-                byte triggerPlayer = 1
+            public bool UntilCompleteAllPlayerSpawnMode = false;
+            public bool IsEnabled = false,
+            public byte triggerPlayer = 1
         
             );
 
