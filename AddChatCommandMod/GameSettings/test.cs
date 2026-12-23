@@ -10,7 +10,9 @@ public class ExGameSettings
     [ExGameSettingsByte("MaxPlayer"), 15, parentName: namepf(AddChatCommandModSettings)]
     public static bool MaxPlayer;
     [ExGameSettingsBool("AutoHaison"), true, parentName: namepf(AddChatCommandModSettings)]
-    public bool AutoHaison;
+    public static bool AutoHaison;
+    [ExGameSettingsList("AutoHaisonOptionTypeofList", parentName: namepf(AddChatCommandModSettings)]
+    public static OptionTypeofList AutoHaisonOptionTypeofList;
 
             public bool UntilCompleteAllPlayerSpawnMode = false;
             public bool IsEnabled = false,
