@@ -4,8 +4,8 @@ namespace AddChatCommandMod;
 
 public class ExGameSettings
 {
-    [ExGameSettingsBool]
-    public bool AddChatCommandModSettings { get; set; } = true;
+    [ExGameSettingsBool("AddChatCommandModSettings"), true, parentName: nameof(ExGameSettings)]
+    public static bool AddChatCommandModSettings;
     
     [ExGameSettingsByte]
     public byte MaxPlayer = 15;
