@@ -14,7 +14,7 @@ public class ExGameSettings
     public static bool AutoHaison;
     [ExGameSettingsList("AutoHaisonList", 0, parentName: nameof(AddChatCommandModSettings)]
     public static List AutoHaisonList;
-    [ExGameSettingsEnum("ObserveUntil", 0, parentName: nameof(AutoHaisonList)]
+    [ExGameSettingsEnum("ObserveUntil", None, parentName: nameof(AutoHaisonList)]
     public static ObserveUntil ObserveUntil;
     [ExGameSettingsBool("OnlyAlive", true, parentName: nameof(ObserveUntil)]
     public static bool OnlyAlive;
@@ -22,6 +22,7 @@ public class ExGameSettings
     public static byte TriggerNumOfPlayer;
     enum ObserveUntil
     {
+        None,
         IntroCutsceneEnd,
         OnFiestMeetingEnd,
         AllTime,
