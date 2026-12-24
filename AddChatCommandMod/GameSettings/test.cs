@@ -11,13 +11,14 @@ public class ExGameSettings
     public static bool MaxPlayer;
     [ExGameSettingsBool("AutoHaison"), true, parentName: namepf(AddChatCommandModSettings)]
     public static bool AutoHaison;
-    [ExGameSettingsList("AutoHaisonOptionTypeofList", parentName: namepf(AddChatCommandModSettings)]
-    public static OptionTypeofList AutoHaisonOptionTypeofList;
-
-            public bool UntilCompleteAllPlayerSpawnMode = false;
-            public bool IsEnabled = false,
-            public byte triggerPlayer = 1
-        
-            );
-
+    
+    [ExGameSettingsList("AutoHaisonList", 0, parentName: namepf(AddChatCommandModSettings)]
+    public static List AutoHaisonList;
+    
+    [ExGameSettingsEnum("ObserveUntil", 0, parentName: namepf(AutoHaisonList)]
+    public static ObserveUntil ObserveUntil;
+    [ExGameSettingsBool("OnlyAlive", true, siblingName: namepf(ObserveUntil)]
+    public static bool OnlyAlive;
+    [ExGameSettingsBool("TriggerNumOfPlayer", 2, siblingName: namepf(ObserveUntil)]
+    public static byte TriggerNumOfPlayer;
 }*/
