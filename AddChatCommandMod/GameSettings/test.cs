@@ -19,7 +19,7 @@ public class ExGameSettings
     public static ObserveUntil ObserveUntil;
     [ExGameSettingsBool("OnlyAlive", true, siblingName: namepf(ObserveUntil)]
     public static bool OnlyAlive;
-    [ExGameSettingsBool("TriggerNumOfPlayer", 2, siblingName: namepf(ObserveUntil)]
+    [ExGameSettingsByte("TriggerNumOfPlayer", 2, siblingName: namepf(ObserveUntil)]
     public static byte TriggerNumOfPlayer;
 
     enum ObserveUntil
