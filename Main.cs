@@ -52,18 +52,11 @@ class ResourceManager
                         AddChatCommandModLog.LogInfo(name);
                         continue;
                     }
-                    string[] nameParts = name.Split(".");
-
-                    if (nameParts.Length < 2)
-                    {
-                        continue;
-                    }
-
-                    string resourceName = nameParts[nameParts.Length - 2] + "." + nameParts[nameParts.Length - 1];
+                    
                     using (var memoryStream = new MemoryStream())
                     {
                         stream.CopyTo(memoryStream);
-                        SavedFiles.Add(resourceName, memoryStream.ToArray());
+                        SavedFiles.Add(name, memoryStream.ToArray());
                     }   
                 }
             }
