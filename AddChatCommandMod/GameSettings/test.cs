@@ -21,4 +21,11 @@ public class ExGameSettings
     public static bool OnlyAlive;
     [ExGameSettingsBool("TriggerNumOfPlayer", 2, siblingName: namepf(ObserveUntil)]
     public static byte TriggerNumOfPlayer;
+
+    enum ObserveUntil
+    {
+        CompletedSpawn,
+        CompletedOnFiestMeetingEnd,
+        AllTime
+    }
 }*/
