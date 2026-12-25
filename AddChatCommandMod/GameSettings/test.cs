@@ -8,7 +8,7 @@ public class ExGameSettings
     public static bool AddChatCommandModSettings;
     
     [ExGameSettingsByte("MaxPlayer"), 15, parentName: nameof(AddChatCommandModSettings)]
-    public static bool MaxPlayer;
+    public static byte MaxPlayer;
     
     [ExGameSettingsBool("AutoHaison"), true, parentName: nameof(AddChatCommandModSettings)]
     public static bool AutoHaison;
@@ -28,7 +28,7 @@ public class ExGameSettings
         AllTime,
     }
 
-    [ExGameSettingsEnum("ChatTranslate"), false, parentName: nameof(AddChatCommandModSettings)]
+    [ExGameSettingsBool("ChatTranslate"), false, parentName: nameof(AddChatCommandModSettings)]
     public static bool ChatTranslaten
     [ExGameSettingsEnum("DefaultLanguage"), patchdekenntisitayatu, parentName: nameof(ChatTranslate)]
     public static DefaultLanguage DefaultLanguage;
