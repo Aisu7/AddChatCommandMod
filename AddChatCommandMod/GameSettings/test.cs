@@ -34,9 +34,8 @@ public class ExGameSettings
     public static DefaultLanguage DefaultLanguage;
     enum DefaultLanguage
     {
-        "日本語",
-        "English",
-        "简体中文",
-        "繁体中文",
+        Japanese,
+        English,
+        Chinese
     }
 }*/
