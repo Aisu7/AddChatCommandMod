@@ -13,7 +13,14 @@ static class Sprites
         return texture;
     }
 
-    public static SetUpSprite(GameObject gameobjexct, Texture2D texture, Vector2 vector , )
+    enum
+    {
+        MainMenu,
+        Guide,
+        
+        
+    }
+    public static SetUpSprite(GameObject gameobjexct, Texture2D texture, Vector2 scale,Vextor3 position,)
     {
         
         
