@@ -30,7 +30,7 @@ public class ExGameSettings
 
     [ExGameSettingsBool("ChatTranslate"), false, parentName: nameof(AddChatCommandModSettings)]
     public static bool ChatTranslaten
-    [ExGameSettingsEnum("DefaultLanguage"), patchdekenntisitayatu, parentName: nameof(ChatTranslate)]
+    [ExGameSettingsEnum("DefaultLanguage"), Japanese, parentName: nameof(ChatTranslate)]
     public static DefaultLanguage DefaultLanguage;
     enum DefaultLanguage
     {
