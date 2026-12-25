@@ -12,13 +12,13 @@ public class ExGameSettings
     
     [ExGameSettingsBool("AutoHaison"), true, parentName: nameof(AddChatCommandModSettings)]
     public static bool AutoHaison;
-    [ExGameSettingsList("AutoHaisonList", 0, parentName: nameof(AddChatCommandModSettings)]
+    [ExGameSettingsList("AutoHaisonList"), 0, parentName: nameof(AddChatCommandModSettings)]
     public static List AutoHaisonList;
-    [ExGameSettingsEnum("ObserveUntil", None, parentName: nameof(AutoHaisonList)]
+    [ExGameSettingsEnum("ObserveUntil"), None, parentName: nameof(AutoHaisonList)]
     public static ObserveUntil ObserveUntil;
-    [ExGameSettingsBool("OnlyAlive", true, parentName: nameof(ObserveUntil)]
+    [ExGameSettingsBool("OnlyAlive"), true, parentName: nameof(ObserveUntil)]
     public static bool OnlyAlive;
-    [ExGameSettingsByte("TriggerNumOfPlayer", 2, parentName: nameof(ObserveUntil)]
+    [ExGameSettingsByte("TriggerNumOfPlayer"), 2, parentName: nameof(ObserveUntil)]
     public static byte TriggerNumOfPlayer;
     enum ObserveUntil
     {
@@ -28,9 +28,9 @@ public class ExGameSettings
         AllTime,
     }
 
-    [ExGameSettingsEnum("ChatTranslate", false, parentName: nameof(AddChatCommandModSettings)]
+    [ExGameSettingsEnum("ChatTranslate"), false, parentName: nameof(AddChatCommandModSettings)]
     public static bool ChatTranslaten
-    [ExGameSettingsEnum("DefaultLanguage", patchdekenntisitayatu, parentName: nameof(ChatTranslate)]
+    [ExGameSettingsEnum("DefaultLanguage"), patchdekenntisitayatu, parentName: nameof(ChatTranslate)]
     public static DefaultLanguage DefaultLanguage;
     enum DefaultLanguage
     {
