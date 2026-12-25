@@ -1,8 +1,8 @@
 /*
 
-namespace AddChatCommandMod;
+namespace AddChatCommandMod.ExGameSettings;
 
-public class ExGameSettings
+public static class Options
 {
     [ExGameSettingsBool("AddChatCommandModSettings"), true, parentName: nameof(ExGameSettings)]
     public static bool AddChatCommandModSettings;
@@ -38,4 +38,14 @@ public class ExGameSettings
         English,
         Chinese
     }
-}*/
+}
+
+enum Category
+{
+    Lobby,
+    InGame,
+    //ChatCommand,
+    User
+    
+}
+*/
