@@ -3,9 +3,18 @@ using UnityEngine;
 namespace AddChatCommandMod;
 
 
-public static class LogoImage
+static class Sprites
 {
-    static Texture2D texture = new (2,2);
-    static byte[] namaewakarann = ResourcesManager.GetBytes("Logo");
-    ImageConversion.LoadImage(texture, kari);
+    public static Texture2D CreateTexture2D(string imageName)
+    {
+        Texture2D texture = new (2,2);
+        byte[] imageData = ResourcesManager.GetBytes(imageName);
+        ImageConversion.LoadImage(texture, imageData);
+        return texture;
+    }
+
+    public static SetUpSprite
+    {
+        
+    }
 }
