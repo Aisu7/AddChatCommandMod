@@ -22,8 +22,8 @@ static class Sprites
     public static void SetUpSprite(GameObject gameobjecct, Sprite sprite, Vector2 scale, Vector3 position)
     {
         SpriteRenderer spriteRenderer = gameobjecct.AddComponent<SpriteRenderer>();
+        spriteRenderer.sprite = sprite;
         gameobjecct.transform.position = position;
         spriteRenderer.size = scale;
-        
     }
 }

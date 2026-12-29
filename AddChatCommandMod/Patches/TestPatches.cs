@@ -67,11 +67,11 @@ public class TestClass
     }
 }*/
 
-using System.Collections;
+using AmongUs.Data.Settings;
 using HarmonyLib;
 using Hazel;
-using Hazel.Dtls;
 using InnerNet;
+using Rewired.Data;
 using UnityEngine;
 
 
