@@ -6,7 +6,7 @@ namespace AddChatCommandMod;
 
 static class Sprites
 {
-    public static Texture2D? CreateTexture2D(string imageName)
+    public static Sprite? CreateTexture2D(string imageName)
     {
         Texture2D texture = new (2,2);
         byte[]? imageData = ResourceManager.GetBytes(imageName);
@@ -16,7 +16,7 @@ static class Sprites
         Sprite sprite = Sprite.Create(texture,
                     new Rect(0, 0, texture.width, texture.height),　//切り取り範囲
                     new Vector2(0.5f, 0.5f)); //中心
-        return texture;
+        return sprite;
     }
 
     public static void SetUpSprite(GameObject gameobjecct, Sprite sprite, Vector2 scale, Vector3 position)
