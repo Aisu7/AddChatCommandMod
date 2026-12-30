@@ -29,8 +29,7 @@ static class SpriteRendererHelper
     enum ReferenceOfTransform
     {
         Local,
-        Screen,
-        
+        ParentGO,    
     }
     
     public static void SetSpriteRenderer(
@@ -40,20 +39,28 @@ static class SpriteRendererHelper
         Sprite sp,
         Vector2 pos,
         Vector2 rot,
-        Vector2 scl)
+        Vector2 size)
     {
         var childrenSpRenderer = childrenGO.GetComponent<SpriteRenderer>() ?? childrenGO.AddComponent<SpriteRenderer>();
-        var parentSpRenderer = parentGO.GetComponent<SpriteRenderer>() ?? parentGO.AddComponent<SpriteRenderer>();
-
-        if (isEnabledLocal)
-        Bounds bounds = parentSpRenderer.bounds; //親オブジェクトの実際の表示サイズを1としたTransformにする
-        float left   = bounds.min.x; // 左端
-        float right  = bounds.max.x; // 右端
-        float bottom = bounds.min.y; // 下端
-        float top    = bounds.max.y; // 上端
         
-        spriteRenderer.sprite = sprite;
-        gameobjecct.transform.position = position;
-        spriteRenderer.size = scale;
+        if (referenceType == ReferenceOfTransform.Local)
+        {
+            var parentSpRenderer = parentGO.GetComponent<SpriteRenderer>() ?? parentGO.AddComponent<SpriteRenderer>();
+
+            Bounds bounds = parentSpRenderer.bounds; //親オブジェクトの実際の表示サイズを1としたTransformにする
+            float left   = bounds.min.x; // 左端
+            float right  = bounds.max.x; // 右端
+            float bottom = bounds.min.y; // 下端
+            float top    = bounds.max.y; // 上端
+
+            // ...
+        }
+        if (referenceType == RefecenceOfTransform.ParentGO)
+        {
+            childrenSpRenderer.sprite = sprite;
+            childrenGO.transform.position = pos;
+            childrenGO.transform.rotation = rot;
+            spriteRenderer.size = size;
+        }
     }
 }
