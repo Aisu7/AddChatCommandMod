@@ -1,4 +1,3 @@
-using System.Drawing;
 using HarmonyLib;
 using UnityEngine;
 
@@ -16,12 +15,12 @@ class MainMenuLogo
     {
         var rightPanel = __instance.gameModeButtons.transform.parent.gameObject ?? __instance.gameModeButtons.gameObject;
 
-        Sprite? LogoSprite = SpriteHelper.CreateSpritebyName(LogoFileName);
+        Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)
             return;
 
         GameObject emptyGO = new();
-        var referenceType = SpriteRendererHelper.ReferenceOfTransform.ParentGO;
-        SpriteRendererHelper.SetSpriteRenderer(rightPanel, emptyGO, referenceType, LogoSprite, position, rotationZ, scale);
+        var referenceType = SpriteRendererHelper.ReferenceOfTransform.ParentBounds;
+        SpriteRendererHelper.SetUpSpriteRenderer(rightPanel, emptyGO, referenceType, LogoSprite, position, rotationZ, scale);
     }
 }

@@ -1,4 +1,4 @@
-using Il2CppSystem.CodeDom;
+using AmongUs.GameOptions;
 using UnityEngine;
 
 namespace AddChatCommandMod;
@@ -6,15 +6,18 @@ namespace AddChatCommandMod;
 
 static class SpriteHelper
 {
-    public static Sprite? CreateSpritebyName(string imageName)
+    public static Sprite? CreateSpriteByName(string imageName)
     {
         byte[]? imageData = ResourceManager.GetBytes(imageName);
         if (imageData == null)
             return null;
         Texture2D texture = new (2,2);
-        bool isSuccese = ImageConversion.LoadImage(texture, imageData);
-        if (!isSuccese)
+        bool isSuccesse = ImageConversion.LoadImage(texture, imageData);
+        if (!isSuccesse)
+        {
+            UnityEngine.Object.Destroy(texture);
             return null;
+        }
         
         // texture.hideFlags |= HideFlags.HideAndDontSave;
         Sprite sprite = Sprite.Create(texture,
@@ -28,52 +31,86 @@ static class SpriteRendererHelper
 {
     public enum ReferenceOfTransform
     {
-        Local,
-        ParentGO,    
+        LocaLocalTransforml,
+        ParentBounds,    
     }
     
-    public static void SetSpriteRenderer(
+    public static void SetUpSpriteRenderer(
         GameObject parentGO,
         GameObject childrenGO,
         ReferenceOfTransform referenceType,
-        Sprite sp,
-        Vector2 pos,
-        float rotZ,
-        Vector2 scl,
+        Sprite sprite,
+        Vector2 position,
+        float rotationZ,
+        Vector2 scale,
         int sortingOrderOffset = 1)
     {
         var childrenSpRenderer = childrenGO.GetComponent<SpriteRenderer>() ?? childrenGO.AddComponent<SpriteRenderer>();
-        childrenSpRenderer.sprite = sp;
+        childrenSpRenderer.sprite = sprite;
         var parentSpRenderer = parentGO.GetComponent<SpriteRenderer>();
         // 前面後面の設定
         // 親がある場合のみ設定
         if (parentSpRenderer != null)
         {
             childrenSpRenderer.sortingLayerID = parentSpRenderer.sortingLayerID;
-            // 秒がするレイヤー=親のレイヤー + 指定された数値分　前面に出す。
+            // 描画するレイヤー=親のレイヤー + 指定された数値分　前面に出す。
             childrenSpRenderer.sortingOrder = parentSpRenderer.sortingOrder + sortingOrderOffset;
         }
 
-
-        if (referenceType == ReferenceOfTransform.Local)
+        if (referenceType == ReferenceOfTransform.ParentBounds)
         {
-            parentSpRenderer = parentGO.GetComponent<SpriteRenderer>() ?? parentGO.AddComponent<SpriteRenderer>();
+            if (parentGO.GetComponent<SpriteRenderer>() != null)
+            {
+                TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, scale, parentSpRenderer.bounds);
+            }
+            else if (parentGO.GetComponent<Collider2D>() != null)
+            {
+                var parentCollider2D = parentGO.GetComponent<Collider2D>();
+                TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, scale, parentCollider2D.bounds);
+            }
+            else
+            {
+                AddChatCommandModLog.LogMessage("");
+                TypeLocal(childrenGO, position, rotationZ, scale);
+            }
+        }
+        else if (parentGO.TryGetComponent<Collider2D>(out var parentCollider2D))
+        {
+            TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, scale, parentCollider2D.bounds);
+        }
+    }
 
-            Bounds bounds = parentSpRenderer.bounds; //親オブジェクトの実際の表示サイズを1としたTransformにする
+
+
+
+    private static void TypeLocal(
+        GameObject childrenGO,
+        Vector2 position,
+        float rotationZ,
+        Vector2 scale)
+    {
+        childrenGO.transform.localPosition = position;
+            childrenGO.transform.localRotation = Quaternion.Euler(0f, 0f, rotationZ);
+            childrenGO.transform.localScale = new Vector3(scale.x, scale.y ,1f);
+    }
+
+    private static void TypeParentGO(GameObject parentGO, GameObject childrenGO, Sprite sprite, Vector2 position, float rotationZ, Vector2 scale, Bounds bounds)
+    {
+            //親オブジェクトの実際の表示サイズを1としたTransformにする
             float left   = bounds.min.x; // 左端
             float right  = bounds.max.x; // 右端
             float bottom = bounds.min.y; // 下端
             float top    = bounds.max.y; // 上端
 
             // 上下左右の上限に収める
-            float worldX = Mathf.Lerp(left, right, pos.x);
-            float worldY = Mathf.Lerp(bottom, top, pos.y);
+            float worldX = Mathf.Lerp(left, right, position.x);
+            float worldY = Mathf.Lerp(bottom, top, position.y);
             childrenGO.transform.position = new Vector3(worldX, worldY, parentGO.transform.position.z);
 
-            childrenGO.transform.rotation = Quaternion.Euler(0f, 0f, rotZ);
+            childrenGO.transform.rotation = Quaternion.Euler(0f, 0f, rotationZ);
 
-            Vector2 targetWorldSize = new Vector2(bounds.size.x * scl.x, bounds.size.y * scl.y);
-            Vector2 spriteSize = sp.bounds.size; // 子スプライト自体の元のサイズ
+            Vector2 targetWorldSize = new Vector2(bounds.size.x * scale.x, bounds.size.y * scale.y);
+            Vector2 spriteSize = sprite.bounds.size; // 子スプライト自体の元のサイズ
             if (spriteSize.x > 0 && spriteSize.y > 0)
             {
                 // 親のスケール影響を考慮してlocalScaleでサイズを合わせる
@@ -85,11 +122,4 @@ static class SpriteRendererHelper
                 );
             }
         }
-        if (referenceType == ReferenceOfTransform.ParentGO)
-        {
-            childrenGO.transform.localPosition = pos;
-            childrenGO.transform.localRotation = Quaternion.Euler(0f, 0f, rotZ);
-            childrenGO.transform.localScale = new Vector3(scl.x, scl.y ,1f);
-        }
     }
-}
