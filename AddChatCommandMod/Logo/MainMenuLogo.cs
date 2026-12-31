@@ -7,7 +7,6 @@ namespace AddChatCommandMod;
 class MainMenuLogo
 {
     const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png";
-    static Sprite LogoSprite = new();
     static Vector2 position = new(0.75f,0.75f);
     static float rotationZ = 0f;
     static float scale = 100;
@@ -17,7 +16,10 @@ class MainMenuLogo
 
         Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)
+        {
+            Sprite.Destroy(LogoSprite);
             return;
+        }
 
         GameObject logoGO = new();
         var referenceType = SpriteRendererHelper.ReferenceOfTransform.ParentBounds;

@@ -57,6 +57,11 @@ static class SpriteRendererHelper
             childrenSpRenderer.sortingOrder = parentSpRenderer.sortingOrder + sortingOrderOffset;
         }
 
+        if (referenceType == ReferenceOfTransform.Local)
+        {
+            TypeLocal(childrenGO, position, rotationZ, scale);
+        }
+
         if (referenceType == ReferenceOfTransform.ParentBounds)
         {
             if (parentGO.GetComponent<SpriteRenderer>() != null)
@@ -74,10 +79,6 @@ static class SpriteRendererHelper
                 TypeLocal(childrenGO, position, rotationZ, scale);
             }
         }
-        else if (parentGO.TryGetComponent<Collider2D>(out var parentCollider2D))
-        {
-            TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, scale, parentCollider2D.bounds);
-        }
     }
 
 
@@ -94,7 +95,14 @@ static class SpriteRendererHelper
             childrenGO.transform.localScale = new Vector3(scale.x, scale.y ,1f);
     }
 
-    private static void TypeParentGO(GameObject parentGO, GameObject childrenGO, Sprite sprite, Vector2 position, float rotationZ, Vector2 scale, Bounds bounds)
+    private static void TypeParentGO(
+    GameObject parentGO, 
+    GameObject childrenGO, 
+    Sprite sprite, 
+    Vector2 position, 
+    float rotationZ, 
+    float scale, 
+    Bounds bounds)
     {
             //親オブジェクトの実際の表示サイズを1としたTransformにする
             float left   = bounds.min.x; // 左端
