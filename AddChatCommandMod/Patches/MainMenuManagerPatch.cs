@@ -1,27 +1,15 @@
-/*using HarmonyLib;
-using System.Collections;
+using HarmonyLib;
+using UnityEngine;
 
 namespace AddChatCommandMod;
 
-// 1回めの起動
-[HarmonyPatch(typeof(MainMenuManager),nameof(MainMenuManager.Awake))]
-static class AwakenPatch
+// withの文字の追加をしたい
+// Logファイルを新規作成
+[HarmonyPatch(typeof(MainMenuManager),nameof(MainMenuManager.Start))]
+class StartPatch
 {
-    
     static void Postfix(MainMenuManager __instance)
     {
-        var Logo = Main.TryGetBytes(//ロゴのpngの名前);
-            MemoryStream(Logo);
-
-            
+        MainMenuLogo.ShowLogo(__instance);
     }
 }
-[HarmonyPatch(typeof(MainMenuManager),nameof(MainMenuManager.Start))]
-static class StartPatch
-{
-    static void Postfix(MainMenuManager __instance)
-    {       
-        if (?? == null || ?? == ??)
-            return;
-    }
-}*/

@@ -14,11 +14,27 @@ class ShipStatusPatch
         if (!AmongUsClient.Instance.AmHost)
             return;
 
-        //プレイヤー取得はロビーの方のパッチにする。
+        InGameLogo.ShowLogo(__instance);
 
-        
 
-        
-         
+        //プレイヤー取得はロビーの方のパッチにする。         
     }
 }
+
+[HarmonyPatch(typeof(HudManager),nameof(HudManager.Start))]
+class a
+{
+    static void Postfix(HudManager __instance)
+    {
+       if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
+            return;
+
+        if (!AmongUsClient.Instance.AmHost)
+            return;
+
+        LobbyLogo.ShowLogo(__instance);
+
+        //プレイヤー取得はロビーの方のパッチにする。       
+    }
+}
+

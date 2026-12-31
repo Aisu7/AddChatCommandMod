@@ -49,6 +49,7 @@ static class AddChatCommandManager
             if (Commands.TryGetValue(commandKey, out IAddChatCommand? command))
             {
                 // tokensの0からtokenCountまでスキップしてstring[]に格納する。
+                isCommand = true;
                 string[] arguments = tokens.Skip(tokenCount).ToArray();
 
                 AddChatCommandModLog.LogInfo($"\"{chatMessage}\" は、コマンド、 \"{command}\" としてコマンド処理されました。");

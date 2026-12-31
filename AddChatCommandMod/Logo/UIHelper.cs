@@ -42,7 +42,7 @@ static class SpriteRendererHelper
         Vector2 position,
         float rotationZ,
         float size,
-        int sortingOrderOffset = 1)
+        int sortingOrderOffset = 0)
     {
         childrenGO.transform.SetParent(parentGO.transform, false);
         var childrenSpRenderer = childrenGO.GetComponent<SpriteRenderer>() ?? childrenGO.AddComponent<SpriteRenderer>();
