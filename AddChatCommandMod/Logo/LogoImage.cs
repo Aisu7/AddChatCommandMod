@@ -111,8 +111,8 @@ static class SpriteRendererHelper
             float top    = bounds.max.y; // 上端
 
             // 上下左右の上限に収める
-            float worldX = Mathf.Lerp(left, right, position.x);
-            float worldY = Mathf.Lerp(bottom, top, position.y);
+            float worldX = Mathf.LerpUnclamped(left, right, position.x);
+            float worldY = Mathf.LerpUnclamped(bottom, top, position.y);
             childrenGO.transform.position = new Vector3(worldX, worldY, parentGO.transform.position.z);
 
             childrenGO.transform.rotation = Quaternion.Euler(0f, 0f, rotationZ);
