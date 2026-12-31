@@ -105,6 +105,7 @@ static class SpriteRendererHelper
     Bounds bounds)
     {
             //親オブジェクトの実際の表示サイズを1としたTransformにする
+            //座標は左下が(0,0)で右上が(1,1)となります。
             float left   = bounds.min.x; // 左端
             float right  = bounds.max.x; // 右端
             float bottom = bounds.min.y; // 下端
