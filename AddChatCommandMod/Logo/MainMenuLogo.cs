@@ -12,7 +12,8 @@ class MainMenuLogo
     static float size = 1f;
     static void Postfix(MainMenuManager __instance)
     {
-        var rightPanel = __instance.gameModeButtons.transform.parent.gameObject ?? __instance.gameModeButtons.gameObject;
+        // parent==nullだと、null.gameObjectとなり参照できないので?をつける
+        var rightPanel = __instance.gameModeButtons.transform.parent?.gameObject ?? __instance.gameModeButtons.gameObject;
 
         Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)
@@ -23,6 +24,6 @@ class MainMenuLogo
 
         GameObject logoGO = new();
         var referenceType = SpriteRendererHelper.ReferenceOfTransform.ParentBounds;
-        SpriteRendererHelper.SetUpSpriteRenderer(rightPanel, logoGO, referenceType, LogoSprite, position, rotationZ, scale);
+        SpriteRendererHelper.SetUpSpriteRenderer(rightPanel, logoGO, referenceType, LogoSprite, position, rotationZ, size);
     }
 }
