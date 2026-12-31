@@ -126,5 +126,11 @@ static class SpriteRendererHelper
 
             // 指定倍率を適用
             float finalScale = fitScale * size;
+            Vector3 parentScale = parentGO.transform.lossyScale;
+
+            childrenGO.transform.localScale = new Vector3(
+                finalScale / parentScale.x,
+                finalScale / parentScale.y,
+                1f);
         }
     }
