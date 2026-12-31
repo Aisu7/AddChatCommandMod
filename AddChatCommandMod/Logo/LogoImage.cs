@@ -70,7 +70,7 @@ static class SpriteRendererHelper
             }
             else
             {
-                AddChatCommandModLog.LogMessage("");
+                AddChatCommandModLog.LogMessage($"{childrenGO}を、親オブジェクト基準からローカル座標基準へと切り替えます。");
                 TypeLocal(childrenGO, position, rotationZ, scale);
             }
         }
