@@ -20,7 +20,7 @@ static class SpriteHelper
         }
         
         // texture.hideFlags |= HideFlags.HideAndDontSave;
-        Sprite sprite = Sprite.Create(texture,
+        var sprite = Sprite.Create(texture,
                     new Rect(0, 0, texture.width, texture.height),　//切り取り範囲
                     new Vector2(0.5f, 0.5f)); //中心
         return sprite;
