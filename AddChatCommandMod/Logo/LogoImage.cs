@@ -1,3 +1,4 @@
+using System.Drawing;
 using UnityEngine;
 
 namespace AddChatCommandMod;
@@ -59,24 +60,24 @@ static class SpriteRendererHelper
 
         if (referenceType == ReferenceOfTransform.Local)
         {
-            TypeLocal(childrenGO, position, rotationZ, scale);
+            TypeLocal(childrenGO, position, rotationZ, size);
         }
 
         if (referenceType == ReferenceOfTransform.ParentBounds)
         {
-            if (parentGO.GetComponent<SpriteRenderer>() != null)
+            if (parentSpRenderer != null)
             {
-                TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, scale, parentSpRenderer.bounds);
+                TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, size, parentSpRenderer.bounds);
             }
             else if (parentGO.GetComponent<Collider2D>() != null)
             {
                 var parentCollider2D = parentGO.GetComponent<Collider2D>();
-                TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, scale, parentCollider2D.bounds);
+                TypeParentGO(parentGO, childrenGO, sprite, position, rotationZ, size, parentCollider2D.bounds);
             }
             else
             {
                 AddChatCommandModLog.LogMessage($"{childrenGO}を、親オブジェクト基準からローカル座標基準へと切り替えます。");
-                TypeLocal(childrenGO, position, rotationZ, scale);
+                TypeLocal(childrenGO, position, rotationZ, size);
             }
         }
     }
@@ -88,11 +89,11 @@ static class SpriteRendererHelper
         GameObject childrenGO,
         Vector2 position,
         float rotationZ,
-        Vector2 scale)
+        float size)
     {
         childrenGO.transform.localPosition = position;
             childrenGO.transform.localRotation = Quaternion.Euler(0f, 0f, rotationZ);
-            childrenGO.transform.localScale = new Vector3(scale.x, scale.y ,1f);
+            childrenGO.transform.localScale = new Vector3(size, size,1f);
     }
 
     private static void TypeParentGO(
@@ -101,7 +102,7 @@ static class SpriteRendererHelper
     Sprite sprite, 
     Vector2 position, 
     float rotationZ, 
-    float scale, 
+    float size, 
     Bounds bounds)
     {
             //親オブジェクトの実際の表示サイズを1としたTransformにする
@@ -117,17 +118,13 @@ static class SpriteRendererHelper
 
             childrenGO.transform.rotation = Quaternion.Euler(0f, 0f, rotationZ);
 
-            Vector2 targetWorldSize = new Vector2(bounds.size.x * scale.x, bounds.size.y * scale.y);
-            Vector2 spriteSize = sprite.bounds.size; // 子スプライト自体の元のサイズ
-            if (spriteSize.x > 0 && spriteSize.y > 0)
-            {
-                // 親のスケール影響を考慮してlocalScaleでサイズを合わせる
-                Vector3 parentScale = parentGO.transform.lossyScale;
-                childrenGO.transform.localScale = new Vector3(
-                    (targetWorldSize.x / spriteSize.x) / parentScale.x,
-                    (targetWorldSize.y / spriteSize.y) / parentScale.y,
-                    1f
-                );
-            }
+            float scaleX = bounds.size.x / sprite.bounds.size.x;
+            float scaleY = bounds.size.y / sprite.bounds.size.y;
+
+            // 親のBounds内に収まる倍率
+            float fitScale = Mathf.Min(scaleX, scaleY);
+
+            // 指定倍率を適用
+            float finalScale = fitScale * size;
         }
     }
