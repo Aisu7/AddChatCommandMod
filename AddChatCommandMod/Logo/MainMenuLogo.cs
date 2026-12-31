@@ -19,8 +19,8 @@ class MainMenuLogo
         if (LogoSprite == null)
             return;
 
-        GameObject emptyGO = new();
+        GameObject logoGO = new();
         var referenceType = SpriteRendererHelper.ReferenceOfTransform.ParentBounds;
-        SpriteRendererHelper.SetUpSpriteRenderer(rightPanel, emptyGO, referenceType, LogoSprite, position, rotationZ, scale);
+        SpriteRendererHelper.SetUpSpriteRenderer(rightPanel, logoGO, referenceType, LogoSprite, position, rotationZ, scale);
     }
 }

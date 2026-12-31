@@ -1,4 +1,3 @@
-using AmongUs.GameOptions;
 using UnityEngine;
 
 namespace AddChatCommandMod;
@@ -12,8 +11,8 @@ static class SpriteHelper
         if (imageData == null)
             return null;
         Texture2D texture = new (2,2);
-        bool isSuccesse = ImageConversion.LoadImage(texture, imageData);
-        if (!isSuccesse)
+        bool isSuccess = ImageConversion.LoadImage(texture, imageData);
+        if (!isSuccess)
         {
             UnityEngine.Object.Destroy(texture);
             return null;
@@ -31,7 +30,7 @@ static class SpriteRendererHelper
 {
     public enum ReferenceOfTransform
     {
-        LocaLocalTransforml,
+        Local,
         ParentBounds,    
     }
     
@@ -42,9 +41,10 @@ static class SpriteRendererHelper
         Sprite sprite,
         Vector2 position,
         float rotationZ,
-        Vector2 scale,
+        float size,
         int sortingOrderOffset = 1)
     {
+        childrenGO.transform.SetParent(parentGO.transform, false);
         var childrenSpRenderer = childrenGO.GetComponent<SpriteRenderer>() ?? childrenGO.AddComponent<SpriteRenderer>();
         childrenSpRenderer.sprite = sprite;
         var parentSpRenderer = parentGO.GetComponent<SpriteRenderer>();
