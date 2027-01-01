@@ -24,7 +24,7 @@ class ShipStatusPatch
 [HarmonyPatch(typeof(HudManager),nameof(HudManager.Start))]
 class a
 {
-    static void Postfix(HudManager __instance)
+    static void Postfix()
     {
        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return;
@@ -32,7 +32,7 @@ class a
         if (!AmongUsClient.Instance.AmHost)
             return;
 
-        LobbyLogo.ShowLogo(__instance);
+        LobbyLogo.ShowLogo();
 
         //プレイヤー取得はロビーの方のパッチにする。       
     }

@@ -1,7 +1,4 @@
-
-using System.ComponentModel;
-using Epic.OnlineServices.RTC;
-
+/*
 namespace AddChatCommandMod;
 
 [AttributeUsage(AttributeTargets.Field)]
@@ -103,5 +100,5 @@ enum Category
     InGame,
     ChatCommand,
     User 
-}
+}*/
 

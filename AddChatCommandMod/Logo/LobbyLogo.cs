@@ -2,16 +2,16 @@ using UnityEngine;
 
 namespace AddChatCommandMod;
 
-public static class LobbyLogo
+public static class GameLogo
 {
     const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png";
     static Vector2 position = new(-5f, 0f);
     const float rotationZ = 0f;
     const float size = 0.575f;
-    public static void ShowLogo(HudManager __instance)
+    public static void ShowLogo()
     {
         // parent==nullだと、null.gameObjectとなり参照できないので?をつける
-        var parentMapButton = __instance.MapButton.gameObject.transform?.parent.gameObject ?? __instance.MapButton.gameObject;
+        var parentMapButton = HudManager.Instance.FullScreen.gameObject.transform?.parent.gameObject ?? __instance.MapButton.gameObject;
 
         Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)
