@@ -6,7 +6,7 @@ namespace AddChatCommandMod;
 [HarmonyPatch(typeof(ShipStatus),nameof(ShipStatus.Start))]
 class ShipStatusPatch
 {
-    static void Postfix(ShipStatus __instance)
+    static void Postfix()
     {
        if (AmongUsClient.Instance.GameState != InnerNetClient.GameStates.Started)
             return;
@@ -14,7 +14,7 @@ class ShipStatusPatch
         if (!AmongUsClient.Instance.AmHost)
             return;
 
-        InGameLogo.ShowLogo(__instance);
+        InGameLogo.ShowLogo();
 
 
         //プレイヤー取得はロビーの方のパッチにする。         

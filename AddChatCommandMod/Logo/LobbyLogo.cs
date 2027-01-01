@@ -32,10 +32,10 @@ public static class InGameLogo
     static Vector2 position = new(0.05f, 0.9f);
     const float rotationZ = 0f;
     const float size = 0.575f;
-    public static void ShowLogo(HudManager __instance)
+    public static void ShowLogo()
     {
         // parent==nullだと、null.gameObjectとなり参照できないので?をつける
-        var parentScreen = __instance.FullScreen.gameObject.transform?.parent.gameObject;
+        var parentScreen = HudManager.Instance.FullScreen.gameObject.transform.parent?.gameObject ?? HudManager.Instance.FullScreen.gameObject;
 
         Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)
