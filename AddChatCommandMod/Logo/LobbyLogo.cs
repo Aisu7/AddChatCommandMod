@@ -2,31 +2,39 @@ using UnityEngine;
 
 namespace AddChatCommandMod;
 
-public static class InGameLogo
+public static class Logo
 {
+    const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png"
+        
     public enum LogoMode
     {
+        MainMenu,
         Lobby,
         InGame,
     }
     
     public static void ShowLogo(LogoMode logoMode)
     {
-        private record LogoConfig(string LogoFileName, Vector2 position, float rotationZ, float size);
+        private record LogoConfig(object atodekaku, Vector2 position, float rotationZ, float size);
 
-        if (logoMode == LogoMode.Lobby)
+        if (logoMode = LogoMode.MainMenu)
         {
-            LobbyLogo logoData = new();
+            LogoConfig logoData new( const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png";
+    Vector2 position = new(-5f, 0f), rotationZ = 0f, size = 0.575f);
+        }
+        else if (logoMode == LogoMode.Lobby)
+        {
+            LogoConfig logoData new();
         }
         else if (logoMode == LogoMode.InGame)
         {
-            InGameLogo logoData = new();
+            LogoConfig logoData new();
         }
         
         // parent==nullだと、null.gameObjectとなり参照できないので?をつける
         var parentScreen = HudManager.Instance.FullScreen.gameObject.transform.parent?.gameObject ?? HudManager.Instance.FullScreen.gameObject;
 
-        Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(logoData.LogoFileName);
+        Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)
         {
             Sprite.Destroy(LogoSprite);
