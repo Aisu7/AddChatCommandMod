@@ -4,7 +4,7 @@ namespace AddChatCommandMod;
 
 public static class InGameLogo
 {
-    private enum LogoMode
+    public enum LogoMode
     {
         Lobby,
         InGame,
@@ -12,6 +12,8 @@ public static class InGameLogo
     
     public static void ShowLogo(LogoMode logoMode)
     {
+        private record LogoConfig(string LogoFileName, Vector2 position, float rotationZ, float size);
+
         if (logoMode == LogoMode.Lobby)
         {
             LobbyLogo logoData = new();
