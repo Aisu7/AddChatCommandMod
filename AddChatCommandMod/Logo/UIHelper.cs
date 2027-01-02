@@ -28,9 +28,9 @@ static class SpriteHelper
     }
 }
 
-static class TextMeshProHelper
+static class TextMeshProHelper : MonoBehaviour
 {
-    public static Sprite SetUpTextMeshPro(UnityEngine.UI.CanvasScaler parentGO,
+    public static Sprite SetUpTextMeshPro(GameObject parentGO,
             GameObject childrenGO,
             SpriteRendererHelper.ReferenceOfTransform referenceType,
             string text,
@@ -39,10 +39,13 @@ static class TextMeshProHelper
             float size,
             int sortingOrderOffset = 0)
     {
+         canvas = parentGO.AddComponent<Canvas>;
+
         TextMeshProUGUI textMeshProUGUI = new();
         textMeshProUGUI.text = text;
         textMeshProUGUI.transform.rotation.z = rotationZ;
         textMeshProUGUI.fontSize = size;
+        
 
     }
 }
