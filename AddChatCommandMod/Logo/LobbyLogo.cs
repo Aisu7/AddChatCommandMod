@@ -4,7 +4,6 @@ namespace AddChatCommandMod;
 
 public static class Logo
 {
-    const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png"
         
     public enum LogoMode
     {
@@ -20,6 +19,8 @@ public static class Logo
 
         if (logoMode = LogoMode.MainMenu)
         {
+            
+    const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png"
             Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
             if (LogoSprite == null)
             {
