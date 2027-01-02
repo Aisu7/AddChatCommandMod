@@ -4,12 +4,27 @@ namespace AddChatCommandMod;
 
 public static class InGameLogo
 {
-    public static void ShowLogo()
+    private enum LogoMode
     {
+        Lobby,
+        InGame,
+    }
+    
+    public static void ShowLogo(LogoMode logoMode)
+    {
+        if (logoMode == LogoMode.Lobby)
+        {
+            LobbyLogo logoData = new();
+        }
+        else if (logoMode == LogoMode.InGame)
+        {
+            InGameLogo logoData = new();
+        }
+        
         // parent==nullだと、null.gameObjectとなり参照できないので?をつける
         var parentScreen = HudManager.Instance.FullScreen.gameObject.transform.parent?.gameObject ?? HudManager.Instance.FullScreen.gameObject;
 
-        Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
+        Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(logoData.LogoFileName);
         if (LogoSprite == null)
         {
             Sprite.Destroy(LogoSprite);
@@ -18,7 +33,7 @@ public static class InGameLogo
 
         GameObject logoGO = new();
         var referenceType = SpriteRendererHelper.ReferenceOfTransform.ParentBounds;
-        SpriteRendererHelper.SetUpSpriteRenderer(parentScreen, logoGO, referenceType, LogoSprite, position, rotationZ, size);
+        SpriteRendererHelper.SetUpSpriteRenderer(parentScreen, logoGO, referenceType, LogoSprite, logoData.position, logoData.rotationZ, logoData.size);
     }
 }
 
