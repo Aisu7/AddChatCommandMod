@@ -15,19 +15,19 @@ public static class Logo
     public static void ShowLogo(object __instance, LogoMode logoMode)
     {
         
-        private record LogoConfig(object utusuyatsu, object taisixyounoyatu, Vector2 position, float rotationZ, float size);
+        private record LogoConfig(object utusumono, object oyaninarumono, Vector2 position, float rotationZ, float size);
 
         if (logoMode = LogoMode.MainMenu)
         {
             
-    const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png"
+            const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png"
             Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
             if (LogoSprite == null)
             {
                 Sprite.Destroy(LogoSprite);
                 return;
             }
-            LogoConfig logoData new( const string LogoFileName = "AddChatCommandMod.AddChatCommandMod.Resources.Images.AddChatCommandMod-Logo.png";
+            //LogoConfig logoData = new(__instance.button)
             Vector2 position = new(-5f, 0f), rotationZ = 0f, size = 0.575f);
         }
         else if (logoMode == LogoMode.Lobby)
