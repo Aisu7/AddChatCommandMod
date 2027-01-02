@@ -79,6 +79,10 @@
       <HintPath>$(BepInExPath)/interop/UnityEngine.UI.dll</HintPath>
     </Reference>
 
+      <Reference Include="UnityEngine.UIModule.dll">
+      <HintPath>$(BepInExPath)/interop/UnityEngine.UIModule.dll</HintPath>
+    </Reference>
+
     <Reference Include="UnityEngine.InputLegacyModule">
       <HintPath>$(BepInExPath)/interop/UnityEngine.InputLegacyModule.dll</HintPath>
     </Reference>
