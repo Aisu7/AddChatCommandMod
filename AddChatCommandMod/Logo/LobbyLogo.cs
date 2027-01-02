@@ -13,7 +13,7 @@ public static class Logo
         InGame,
     }
     
-    public static void ShowLogo(LogoMode logoMode)
+    public static void ShowLogo(object __instance, LogoMode logoMode)
     {
         
         private record LogoConfig(object utusuyatsu, object taisixyounoyatu, Vector2 position, float rotationZ, float size);
