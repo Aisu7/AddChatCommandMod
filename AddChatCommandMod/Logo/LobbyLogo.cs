@@ -11,7 +11,7 @@ public static class GameLogo
     public static void ShowLogo()
     {
         // parent==nullだと、null.gameObjectとなり参照できないので?をつける
-        var parentMapButton = HudManager.Instance.FullScreen.gameObject.transform?.parent.gameObject ?? __instance.MapButton.gameObject;
+        var parentMapButton = HudManager.Instance.FullScreen.gameObject.transform?.parent.gameObject ?? HudManager.Instance.MapButton.gameObject;
 
         Sprite? LogoSprite = SpriteHelper.CreateSpriteByName(LogoFileName);
         if (LogoSprite == null)

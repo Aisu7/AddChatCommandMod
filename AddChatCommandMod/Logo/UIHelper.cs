@@ -1,4 +1,6 @@
+using TMPro;
 using UnityEngine;
+using UnityEngine.UI;
 
 namespace AddChatCommandMod;
 
@@ -23,6 +25,25 @@ static class SpriteHelper
                     new Rect(0, 0, texture.width, texture.height),　//切り取り範囲
                     new Vector2(0.5f, 0.5f)); //中心
         return sprite;
+    }
+}
+
+static class TextMeshProHelper
+{
+    public static Sprite SetUpTextMeshPro(UnityEngine.UI.CanvasScaler parentGO,
+            GameObject childrenGO,
+            SpriteRendererHelper.ReferenceOfTransform referenceType,
+            string text,
+            Vector2 position,
+            float rotationZ,
+            float size,
+            int sortingOrderOffset = 0)
+    {
+        TextMeshProUGUI textMeshProUGUI = new();
+        textMeshProUGUI.text = text;
+        textMeshProUGUI.transform.rotation.z = rotationZ;
+        textMeshProUGUI.fontSize = size;
+
     }
 }
 

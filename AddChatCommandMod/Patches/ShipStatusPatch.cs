@@ -32,7 +32,7 @@ class a
         if (!AmongUsClient.Instance.AmHost)
             return;
 
-        LobbyLogo.ShowLogo();
+        GameLogo.ShowLogo();
 
         //プレイヤー取得はロビーの方のパッチにする。       
     }
