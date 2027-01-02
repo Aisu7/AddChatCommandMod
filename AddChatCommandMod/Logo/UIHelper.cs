@@ -39,7 +39,7 @@ static class TextMeshProHelper : MonoBehaviour
             float size,
             int sortingOrderOffset = 0)
     {
-         canvas = parentGO.AddComponent<Canvas>;
+         Canvas = parentGO.AddComponent<Canvas>;
 
         TextMeshProUGUI textMeshProUGUI = new();
         textMeshProUGUI.text = text;
